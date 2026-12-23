@@ -1,22 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="金吉" />
-  <meta name="theme-color" content="#F6F3EC" />
-  <title>金吉招財帳 Kinkichi v7.5 — 靜奢茶席與增量去重定稿版</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>金吉招財帳 Kinkichi v7.5 — 極致收斂茶席定稿版</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       QUIET LUXURY CONSTITUTION (v7.3)
-       "把聰明藏在點擊之後，把安靜留給第一眼"
-       Zero Colored Emojis · 1.5px Monochrome SVG · Persistent Local Vault
-       ========================================================================== */
     :root {
       --bg-paper: #F6F3EC;
       --bg-card: #FCFBF8;
@@ -46,16 +37,14 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .num { font-variant-numeric: tabular-nums; }
 
     .app-shell {
       max-width: 430px;
       min-height: 100vh;
-      min-height: 100dvh;
       margin: 0 auto;
       background: var(--bg-paper);
       position: relative;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: 88px;
       box-shadow: 0 0 48px rgba(28, 27, 24, 0.08);
       overflow-x: hidden;
     }
@@ -63,24 +52,24 @@
     /* Silent Toast */
     .silent-toast {
       position: fixed;
-      top: max(16px, env(safe-area-inset-top, 16px));
+      top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-24px);
-      max-width: 390px;
-      width: calc(100% - 32px);
+      max-width: 380px;
+      width: calc(100% - 36px);
       background: var(--obsidian-bg);
       color: var(--obsidian-gold);
       border: 1px solid rgba(212, 181, 123, 0.35);
       padding: 10px 16px;
       border-radius: 999px;
       font-size: 12px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-align: center;
       opacity: 0;
       pointer-events: none;
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 250;
-      box-shadow: 0 10px 28px rgba(20, 19, 17, 0.2);
+      z-index: 200;
+      box-shadow: 0 10px 28px rgba(20, 19, 17, 0.18);
     }
     .silent-toast.show {
       opacity: 1;
@@ -92,7 +81,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: max(16px, env(safe-area-inset-top, 16px)) 22px 8px;
+      padding: 18px 22px 8px;
     }
     .brand-mark {
       display: flex;
@@ -101,7 +90,7 @@
     }
     .brand-title {
       font-family: var(--serif);
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.14em;
     }
@@ -160,12 +149,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Frameless Luxury Vitrine Hero (184px Center-Axis) */
+    /* Frameless Luxury Vitrine Hero (v7.2 184px Center-Axis) */
     .vitrine-hero {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 0 20px;
+      padding: 14px 0 22px;
       text-align: center;
     }
     .ring-stage {
@@ -184,9 +173,6 @@
       width: 220px;
       height: 220px;
       transform: rotate(-90deg);
-    }
-    .balance-ring-svg circle {
-      transition: stroke-dasharray 0.45s ease, stroke-dashoffset 0.45s ease;
     }
     .kinkichi-sculpture {
       width: 184px;
@@ -277,14 +263,12 @@
     .pending-gold-dot {
       width: 6px; height: 6px; border-radius: 50%;
       background: var(--obsidian-gold);
-      flex-shrink: 0;
     }
     .pending-bar.empty .pending-gold-dot { background: var(--line-strong); }
     .pending-bar-right {
       font-size: 11.5px;
       color: var(--obsidian-gold);
       letter-spacing: 0.06em;
-      flex-shrink: 0;
     }
     .pending-bar.empty .pending-bar-right { color: var(--ink-muted); }
 
@@ -328,7 +312,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       padding: 14px 0;
       cursor: pointer;
     }
@@ -336,24 +319,17 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      min-width: 0;
     }
     .tx-merchant {
       font-size: 14px;
       font-weight: 400;
       color: var(--ink-primary);
       letter-spacing: 0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .tx-meta {
       font-size: 11.5px;
       color: var(--ink-muted);
       letter-spacing: 0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .tx-right {
       text-align: right;
@@ -361,7 +337,6 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 2px;
-      flex-shrink: 0;
     }
     .tx-amount {
       font-family: var(--serif);
@@ -421,21 +396,8 @@
       color: #FAF8F4;
       border-color: var(--ink-primary);
     }
-    .subtle-btn.danger {
-      border-color: var(--amber-want);
-      color: var(--amber-want);
-    }
 
-    /* Quiet Persistence Footnote */
-    .vault-footnote {
-      margin-top: 16px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.05em;
-    }
-
-    /* v7.3 Direct .txt File Dropzone & Smart Parser */
+    /* Parser Tab */
     .parser-box {
       background: var(--bg-card);
       border: 1px solid var(--line-hair);
@@ -443,46 +405,9 @@
       padding: 16px;
       margin-top: 10px;
     }
-    .txt-dropzone {
-      border: 1px dashed var(--line-strong);
-      background: var(--bg-paper);
-      border-radius: 10px;
-      padding: 16px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .txt-dropzone:hover, .txt-dropzone.dragover {
-      border-color: var(--gold-champagne);
-      background: #FAF6ED;
-    }
-    .txt-dropzone svg {
-      width: 22px;
-      height: 22px;
-      stroke: var(--gold-champagne);
-      stroke-width: 1.5;
-      fill: none;
-    }
-    .txt-drop-title {
-      font-family: var(--serif);
-      font-size: 13.5px;
-      color: var(--ink-primary);
-      letter-spacing: 0.04em;
-    }
-    .txt-drop-sub {
-      font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.03em;
-    }
-
     .raw-textarea {
       width: 100%;
-      height: 152px;
+      height: 170px;
       background: var(--bg-paper);
       border: 1px solid var(--line-hair);
       border-radius: 8px;
@@ -500,28 +425,25 @@
       font-size: 12.5px;
       color: var(--ink-secondary);
     }
-    .stat-grid-4 {
+    .stat-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin: 10px 0 14px;
     }
-    @media (min-width: 375px) {
-      .stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
-    }
     .stat-cell {
       background: var(--bg-paper);
-      padding: 9px 6px;
+      padding: 10px;
       border-radius: 8px;
       text-align: center;
     }
     .stat-num {
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 18px;
       color: var(--ink-primary);
     }
     .stat-lbl {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--ink-muted);
       margin-top: 2px;
     }
@@ -608,37 +530,6 @@
     .mini-switch.on { background: var(--ink-primary); }
     .mini-switch.on::after { transform: translateX(15px); }
 
-    /* Quiet Memo Strip in My Wallet */
-    .memo-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--line-strong);
-      font-size: 12px;
-      color: var(--ink-secondary);
-    }
-    .memo-strip-main {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      flex: 1;
-      min-width: 0;
-    }
-    .memo-dismiss {
-      background: none;
-      border: none;
-      color: var(--ink-muted);
-      font-size: 12px;
-      padding: 2px 4px;
-      cursor: pointer;
-    }
-
     /* Boutique Wallet Cards */
     .metal-card {
       border-radius: 12px;
@@ -715,11 +606,10 @@
       max-width: 430px;
       background: rgba(252, 251, 248, 0.94);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--line-hair);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px max(14px, env(safe-area-inset-bottom, 14px));
+      padding: 8px 6px 14px;
       z-index: 90;
     }
     .nav-btn {
@@ -742,8 +632,6 @@
       stroke: currentColor;
       stroke-width: 1.5;
       fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
     .nav-btn.active { color: var(--ink-primary); font-weight: 500; }
 
@@ -767,11 +655,11 @@
     .sheet-panel {
       width: 100%;
       max-width: 430px;
-      max-height: 85vh;
+      max-height: 84vh;
       overflow-y: auto;
       background: var(--bg-paper);
       border-radius: 18px 18px 0 0;
-      padding: 18px 22px max(32px, env(safe-area-inset-bottom, 32px));
+      padding: 18px 22px 32px;
       transform: translateY(100%);
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -956,10 +844,6 @@
   <div class="app-shell">
     <div id="silentToast" class="silent-toast"></div>
 
-    <!-- Hidden File Inputs for .txt Direct Reader & .json Vault Restore -->
-    <input type="file" id="txtFileInput" accept=".txt,text/plain" style="display:none;" onchange="handleTxtFileSelected(event)" />
-    <input type="file" id="jsonRestoreInput" accept=".json,application/json" style="display:none;" onchange="handleJsonRestoreSelected(event)" />
-
     <!-- Top Minimal Bar -->
     <header class="top-bar">
       <div class="brand-mark">
@@ -972,24 +856,26 @@
       </div>
     </header>
 
-    <!-- ==================== TAB 1: HOME STATEMENT ==================== -->
+    <!-- TAB 1: HOME STATEMENT -->
     <main id="tab-home" class="view-pane active">
       <section class="vitrine-hero">
         <div class="ring-stage" onclick="triggerCatTap()" title="輕觸金吉開啟器物匣">
           <svg class="balance-ring-svg" viewBox="0 0 220 220">
             <circle cx="110" cy="110" r="103" fill="none" stroke="#E6E0D4" stroke-width="2.5" />
+            <!-- Need 68% -->
             <circle id="ringNeed" cx="110" cy="110" r="103" fill="none" stroke="#3B6659" stroke-width="3.5"
                     stroke-dasharray="435 647" stroke-linecap="round" />
+            <!-- Want 32% -->
             <circle id="ringWant" cx="110" cy="110" r="103" fill="none" stroke="#B56942" stroke-width="3.5"
                     stroke-dasharray="198 647" stroke-dashoffset="-443" stroke-linecap="round" />
           </svg>
           <div id="kinkichiStage" class="kinkichi-sculpture"></div>
         </div>
 
-        <div class="hero-amount num">
+        <div class="hero-amount">
           <span class="currency">NT$</span><span id="heroNetTotal">14,820</span>
         </div>
-        <div class="hero-metrics-line num">
+        <div class="hero-metrics-line">
           <span><i class="dot-need"></i>必要 <span id="needPct">68</span>%</span>
           <span class="divider-pipe">｜</span>
           <span><i class="dot-want"></i>想要 <span id="wantPct">32</span>%</span>
@@ -1002,7 +888,7 @@
       <div id="pendingBar" class="pending-bar" onclick="openSheet('inboxSheet')">
         <div class="pending-bar-left">
           <span class="pending-gold-dot"></span>
-          <span id="pendingBarText">待確認帳務 · 4 筆（金吉微卷軸提醒中）</span>
+          <span id="pendingBarText">待確認帳務 · 4 筆（含台新無金額推播）</span>
         </div>
         <span class="pending-bar-right">核對 ›</span>
       </div>
@@ -1014,13 +900,9 @@
       </div>
 
       <div id="ledgerList" class="paper-sheet"></div>
-
-      <div id="homeSaveFootnote" class="vault-footnote">
-        本機自動存檔已啟用 · 關閉網頁資料不流失
-      </div>
     </main>
 
-    <!-- ==================== TAB 2: SMART PARSER CABIN (.txt Direct Read + Incremental Dedupe) ==================== -->
+    <!-- TAB 2: SMART PARSER CABIN -->
     <section id="tab-parser" class="view-pane">
       <div class="section-eyebrow" style="margin-top:8px;">
         <span class="eyebrow-en">SMART INGESTION · 智慧解析艙</span>
@@ -1028,44 +910,24 @@
       </div>
 
       <div class="parser-box">
-        <!-- v7.3 Direct .txt File Picker / Dropzone -->
-        <div id="txtDropzone" class="txt-dropzone"
-             onclick="triggerTxtFilePicker()"
-             ondragover="handleTxtDragOver(event)"
-             ondragleave="handleTxtDragLeave(event)"
-             ondrop="handleTxtDrop(event)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
-            <path d="M14 3v6h6"/>
-            <path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/>
-          </svg>
-          <div class="txt-drop-title">直接讀取 .txt 檔案（選取 Shortcuts / 金吉測試.txt）</div>
-          <div id="txtFileStatus" class="txt-drop-sub">支援點擊選檔或拖曳放入 · 自動增量去重，不重複寫入舊帳</div>
-        </div>
-
         <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:8px;">
-          或直接貼上原始通知文字（自動剔除聊天與廣告、縫合雙通知並寫入本機帳本）：
+          貼上或由 iOS 捷徑寫入之原始通知紀錄（自動剔除聊天與行銷推播、合併 ±10 分鐘雙通知並轉譯台灣母公司店名）：
         </div>
-        <textarea id="rawInput" class="raw-textarea" placeholder="選取上方 .txt 檔案，或在此貼上捷徑通知紀錄..."></textarea>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:8px; flex-wrap:wrap;">
+        <textarea id="rawInput" class="raw-textarea"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
           <button class="text-trigger" onclick="openSheet('shortcutGuideSheet')">查看捷徑 1 格濾網設定 ›</button>
-          <button class="subtle-btn primary" style="margin-top:0;" onclick="runSmartParser('手動解析')">解析並寫入帳本</button>
+          <button class="subtle-btn primary" style="margin-top:0;" onclick="runSmartParser()">解析並寫入帳本</button>
         </div>
 
         <div id="parseResultBox" class="parse-summary" style="display:none;"></div>
       </div>
-
-      <div id="parserSaveFootnote" class="vault-footnote">
-        本機自動存檔已啟用 · 增量指紋庫保護中
-      </div>
     </section>
 
-    <!-- ==================== TAB 3: 70/30 INSIGHTS ==================== -->
+    <!-- TAB 3: 70/30 INSIGHTS -->
     <section id="tab-insights" class="view-pane">
       <div class="section-eyebrow" style="margin-top:8px;">
         <span class="eyebrow-en">EXISTING PORTFOLIO · 既有皮夾調度 (70%)</span>
-        <span id="sandboxGainLabel" class="num" style="font-family:var(--serif); font-size:12.5px; color:var(--gold-champagne);">預估月增 +$185</span>
+        <span id="sandboxGainLabel" style="font-family:var(--serif); font-size:12.5px; color:var(--gold-champagne);">預估月增 +$185</span>
       </div>
 
       <div class="magazine-card">
@@ -1076,8 +938,8 @@
               <div class="insight-sub">自動販賣機與 TWQR 特店由 2.3% 升至最高 3.8%</div>
             </div>
             <div class="switch-wrap" onclick="event.stopPropagation()">
-              <span class="insight-gain num">+$120/月</span>
-              <div id="sw-ins-1" class="mini-switch on" onclick="toggleSandboxSwitch('ins1', 120)"></div>
+              <span class="insight-gain">+$120/月</span>
+              <div class="mini-switch on" onclick="toggleSandboxSwitch(this, 120)"></div>
             </div>
           </div>
           <div class="insight-drawer">
@@ -1092,8 +954,8 @@
               <div class="insight-sub">避免停留在「集精選 2%」錯失餐廳 3% 回饋</div>
             </div>
             <div class="switch-wrap" onclick="event.stopPropagation()">
-              <span class="insight-gain num">+$65/月</span>
-              <div id="sw-ins-2" class="mini-switch on" onclick="toggleSandboxSwitch('ins2', 65)"></div>
+              <span class="insight-gain">+$65/月</span>
+              <div class="mini-switch on" onclick="toggleSandboxSwitch(this, 65)"></div>
             </div>
           </div>
           <div class="insight-drawer">
@@ -1114,7 +976,7 @@
               <div class="insight-title">全聯／超商日常採買缺口 · 全支付綁定指定帳戶或專卡</div>
               <div class="insight-sub">補足目前主力信用卡於全聯站內 0% 排除盲區</div>
             </div>
-            <span class="insight-gain num">+$160/月 ›</span>
+            <span class="insight-gain">+$160/月 ›</span>
           </div>
           <div class="insight-drawer">
             <div class="landmine-box">
@@ -1133,20 +995,11 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: MY WALLET ==================== -->
+    <!-- TAB 4: MY WALLET -->
     <section id="tab-wallet" class="view-pane">
       <div class="section-eyebrow" style="margin-top:8px; margin-bottom:14px;">
         <span class="eyebrow-en">CURATED PORTFOLIO · 我的皮夾</span>
         <button class="eyebrow-action" onclick="openSheet('walletSettingSheet')">皮夾設定 ›</button>
-      </div>
-
-      <!-- Quiet Memo Strip: Remind user later to add existing payment methods -->
-      <div id="paymentMemoStrip" class="memo-strip">
-        <div class="memo-strip-main" onclick="openSheet('onboardMethodsSheet')">
-          <span class="pending-gold-dot" style="background:var(--gold-champagne);"></span>
-          <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">待辦備忘 · 盤點現有主力卡與常用電支 ›</span>
-        </div>
-        <button class="memo-dismiss" title="隱藏備忘" onclick="dismissPaymentMemo(event)">✕</button>
       </div>
 
       <div id="walletCardsContainer"></div>
@@ -1174,7 +1027,7 @@
       </button>
     </nav>
 
-    <!-- ==================== SHEET 1: 金吉器物匣 (4-Slot Tea Ceremony Provenance) ==================== -->
+    <!-- SHEET 1: 金吉器物匣 (4-Slot Tea Ceremony Provenance) -->
     <div id="vaultSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'vaultSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1202,7 +1055,7 @@
       </div>
     </div>
 
-    <!-- ==================== SHEET 2: 待確認帳務收件匣 ==================== -->
+    <!-- SHEET 2: 待確認帳務收件匣 -->
     <div id="inboxSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'inboxSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1217,7 +1070,7 @@
       </div>
     </div>
 
-    <!-- ==================== SHEET 3: 1 秒查卡 ==================== -->
+    <!-- SHEET 3: 1 秒查卡 -->
     <div id="quickCheckSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'quickCheckSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1227,14 +1080,14 @@
         </div>
         <div class="scene-list" id="sceneChips"></div>
         <div id="sceneAdviceBox" class="paper-sheet" style="padding:16px;"></div>
-        <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:11.5px; color:var(--ink-muted);">發現銀行權益異動？共創回報可典藏汝窯天青釉</span>
-          <button class="subtle-btn" style="margin-top:0; white-space:nowrap;" onclick="reportRuleChange()">回報卡規異動</button>
+          <button class="subtle-btn" style="margin-top:0;" onclick="reportRuleChange()">回報卡規異動</button>
         </div>
       </div>
     </div>
 
-    <!-- ==================== SHEET 4: 看圖與俗稱選卡器 ==================== -->
+    <!-- SHEET 4: 看圖與俗稱選卡器 -->
     <div id="cardPickerSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'cardPickerSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1249,83 +1102,27 @@
       </div>
     </div>
 
-    <!-- ==================== SHEET 5: 皮夾設定 (電支勾選 + 10秒健檢 + 本機備份還原重置) ==================== -->
+    <!-- SHEET 5: 皮夾設定 (電支勾選 + 10秒健檢) -->
     <div id="walletSettingSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'walletSettingSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
         <div class="sheet-header">
-          <span class="sheet-title">皮夾設定與本機資料金庫</span>
+          <span class="sheet-title">皮夾設定與常用電支</span>
           <button class="sheet-close" onclick="closeSheet('walletSettingSheet')">收起</button>
         </div>
-
         <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:10px;">常用行動支付（供 1 秒查卡自動配對繞道路徑）：</div>
         <div class="scene-list" id="payMethodsBox"></div>
-
-        <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--line-hair); display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line-hair); display:flex; justify-content:space-between; align-items:center;">
           <div>
             <div style="font-size:13px; color:var(--ink-primary);">10 秒皮夾重疊與盲區健檢</div>
             <div style="font-size:11.5px; color:var(--ink-muted);">完成首次健檢可典藏「京都緋紅絲絨墊」</div>
           </div>
-          <button class="subtle-btn primary" style="margin-top:0; white-space:nowrap;" onclick="runWalletHealthCheck()">立即健檢</button>
-        </div>
-
-        <!-- v7.3 Local Vault Backup / Restore / Two-step Reset -->
-        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--line-hair);">
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
-            <span style="font-size:13px; color:var(--ink-primary);">本機帳本備份與重置</span>
-            <span id="vaultLastSavedLabel" style="font-size:11px; color:var(--ink-muted);">自動存檔保護中</span>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="subtle-btn" style="margin-top:0; flex:1;" onclick="exportVaultJson()">匯出 JSON 備份</button>
-            <button class="subtle-btn" style="margin-top:0; flex:1;" onclick="document.getElementById('jsonRestoreInput').click()">匯入 JSON 還原</button>
-          </div>
-          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:11px; color:var(--ink-muted);">已記憶去重指紋：<span id="fpCountLabel">3</span> 筆</span>
-            <button id="resetVaultBtn" class="subtle-btn" style="margin-top:0; font-size:11.5px;" onclick="handleResetVaultTap()">重置回初始示範資料</button>
-          </div>
+          <button class="subtle-btn primary" style="margin-top:0;" onclick="runWalletHealthCheck()">立即健檢</button>
         </div>
       </div>
     </div>
 
-    <!-- ==================== SHEET 6: 快速盤點現有消費方式 + 今晚 .ics 行事曆提醒 ==================== -->
-    <div id="onboardMethodsSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'onboardMethodsSheet')">
-      <div class="sheet-panel">
-        <div class="sheet-handle"></div>
-        <div class="sheet-header">
-          <span class="sheet-title">盤點現有主力卡與消費方式</span>
-          <button class="sheet-close" onclick="closeSheet('onboardMethodsSheet')">收起</button>
-        </div>
-        <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:12px;">
-          晚點有空時，只要花 30 秒把妳手邊真正每天刷的卡與電支打勾，金吉就會自動幫妳存進本機並套用防呆規則：
-        </div>
-
-        <div class="paper-sheet" style="padding:14px 16px; margin-bottom:12px;">
-          <div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:8px;">STEP 1 · 點選開啟妳常用的行動支付</div>
-          <div class="scene-list" id="onboardPayChips" style="margin-bottom:4px;"></div>
-        </div>
-
-        <div class="paper-sheet" style="padding:14px 16px; margin-bottom:14px;">
-          <div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:8px;">STEP 2 · 新增手邊其他主力信用卡</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input id="customCardNameInput" type="text" placeholder="輸入銀行＋卡名（如：國泰 CUBE / 永豐 DAWAY）"
-                   style="flex:1; min-width:180px; padding:8px 10px; border-radius:6px; border:1px solid var(--line-strong); background:var(--bg-paper); font-family:var(--sans); font-size:12px;" />
-            <input id="customCardLast4Input" type="text" maxlength="4" placeholder="末四碼"
-                   style="width:74px; padding:8px 10px; border-radius:6px; border:1px solid var(--line-strong); background:var(--bg-paper); font-family:ui-monospace,monospace; font-size:12px;" />
-            <button class="subtle-btn primary" style="margin-top:0;" onclick="addCustomCardFromMemo()">加入皮夾</button>
-          </div>
-          <div style="margin-top:10px;">
-            <button class="text-trigger" onclick="closeSheet('onboardMethodsSheet'); openSheet('cardPickerSheet');">或打開「看圖與俗稱選卡器」直接點選 ›</button>
-          </div>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button class="subtle-btn" style="margin-top:0;" onclick="downloadTonightReminderICS()">下載今晚 20:30 行事曆提醒 (.ics)</button>
-          <button class="subtle-btn primary" style="margin-top:0;" onclick="completePaymentOnboarding()">完成盤點並收起備忘</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== SHEET 7: 靜奢消費人格卡 ==================== -->
+    <!-- SHEET 6: 靜奢消費人格卡 -->
     <div id="personaSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'personaSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1335,25 +1132,23 @@
         </div>
         <div class="persona-poster">
           <div style="font-size:10.5px; letter-spacing:0.2em; color:var(--ink-muted);">KINKICHI PRIVATE ARCHIVE · 2026.12</div>
-          <div id="posterKinkichiStage" style="width:128px; height:128px; margin:8px auto 6px; display:flex; align-items:center; justify-content:center;"></div>
-          <div id="posterEquippedLine" style="display:inline-block; font-size:11px; color:var(--gold-champagne); background:rgba(179,145,82,0.1); border:1px solid rgba(179,145,82,0.25); padding:2px 10px; border-radius:999px; margin-bottom:8px;">佩掛 · 溫潤白瓷 × 赤金鈴鐺 × 胡桃木茶則</div>
-          <div style="font-family:var(--serif); font-size:21px; margin:4px 0 6px;">溫潤克制的茶席掌櫃</div>
+          <div style="font-family:var(--serif); font-size:21px; margin:12px 0 6px;">溫潤克制的茶席掌櫃</div>
           <div style="font-size:12px; color:var(--ink-secondary); max-width:260px; margin:0 auto 14px;">
-            必要支出維持穩健水位，精準識破雙通知與通路陷阱，在留白與犒賞之間取得平衡。
+            必要支出維持 68% 穩健水位，精準識破 3 次雙通知與通路陷阱，在留白與犒賞之間取得平衡。
           </div>
           <div id="personaAmountLine" style="font-family:var(--serif); font-size:13px; color:var(--gold-champagne);">
             本月總額已隱去 · 回饋守護率 Top 12%
           </div>
           <div id="personaSealStamp" class="seal-stamp">招財<br>之印</div>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
           <button class="text-trigger" onclick="togglePersonaAmount()">切換顯示／隱藏真實金額</button>
           <button class="subtle-btn primary" style="margin-top:0;" onclick="sharePersonaCard()">分享典藏卡（解鎖汝窯釉）</button>
         </div>
       </div>
     </div>
 
-    <!-- ==================== SHEET 8: 週日靜奢微週報 ==================== -->
+    <!-- SHEET 7: 週日靜奢微週報 -->
     <div id="weeklySheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'weeklySheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1363,16 +1158,16 @@
         </div>
         <div class="paper-sheet" style="padding:16px;">
           <div style="font-size:11px; letter-spacing:0.14em; color:var(--ink-muted);">WEEKLY BRIEFING · 30 秒安靜回顧</div>
-          <div style="font-family:var(--serif); font-size:18px; margin:8px 0;">本週帳務已本機存檔 · 守護回饋 +$<span id="weeklyGuardVal">642</span></div>
+          <div style="font-family:var(--serif); font-size:18px; margin:8px 0;">本週實支 NT$ 3,429 · 守護回饋 +$148</div>
           <div style="font-size:12.5px; color:var(--ink-secondary); line-height:1.7;">
-            • 自動縫合 `LINE錢包 × Richart 8400` 雙通知並記憶指紋，重複匯入 `.txt` 零重複入帳。<br>
-            • 下週為跨年結算週，玉山 U Bear 網購額度已達 91.5%，大額結帳建議改切國泰 CUBE 或台新數趣刷。
+            • 自動縫合 3 組 `LINE錢包 × Richart 8400` 雙通知，零重複入帳。<br>
+            • 下週一為月底最後結算週，國泰 CUBE 加碼額度尚餘 42%，聚餐可安心刷卡。
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== SHEET 9: 御守 Pro 雙軌方案 ==================== -->
+    <!-- SHEET 8: 御守 Pro 雙軌方案 -->
     <div id="proSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'proSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1386,17 +1181,17 @@
         <div class="paper-sheet" style="padding:14px 16px; margin-bottom:10px;">
           <div style="font-family:var(--serif); font-size:15px;">軌跡 A · 邀請 1 位好友體驗（免費開通 30 天）</div>
           <div style="font-size:12px; color:var(--ink-muted); margin:4px 0 10px;">分享專屬靜奢邀請函，雙方皆獲 30 天御守 Pro 與黑曜石釉佩掛權。</div>
-          <button class="subtle-btn" style="margin-top:0;" onclick="activatePro('已透過好友邀請開通 30 天御守 Pro · 私銀黑曜石釉已存檔上座')">模擬好友受邀開通 30 天</button>
+          <button class="subtle-btn" style="margin-top:0;" onclick="activatePro('已透過好友邀請開通 30 天御守 Pro · 私銀黑曜石釉已上座')">模擬好友受邀開通 30 天</button>
         </div>
         <div class="paper-sheet" style="padding:14px 16px;">
           <div style="font-family:var(--serif); font-size:15px;">軌跡 B · 直購訂閱支持純淨無廣告營運</div>
           <div style="font-size:12px; color:var(--ink-muted); margin:4px 0 10px;">NT$ 60 / 月（一杯咖啡支持獨立維護台灣卡規字典）。</div>
-          <button class="subtle-btn primary" style="margin-top:0;" onclick="activatePro('御守 Pro 已啟用 · 已為金吉換上私銀黑曜石釉並本機存檔')">立即啟用御守 Pro</button>
+          <button class="subtle-btn primary" style="margin-top:0;" onclick="activatePro('御守 Pro 已啟用 · 已為金吉換上私銀黑曜石釉')">立即啟用御守 Pro</button>
         </div>
       </div>
     </div>
 
-    <!-- ==================== SHEET 10: iOS 捷徑 1 格濾網設定 ==================== -->
+    <!-- SHEET 9: iOS 捷徑 1 格濾網設定 -->
     <div id="shortcutGuideSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'shortcutGuideSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1412,288 +1207,109 @@
              • `文字` <strong>包含</strong> `付款`<br>
              • `文字` <strong>包含</strong> `刷卡`<br>
              • `商家` <strong>有任何值</strong>（放行 Apple Pay 實體感應）<br>
-          3. <strong>附加到檔案</strong>：夾入「若」之內，寫入 `Shortcuts/金吉測試.txt`。之後隨時在金吉點「直接讀取 .txt 檔案」即可增量匯入新帳！
+          3. <strong>附加到檔案</strong>：夾入「若」之內，寫入 `Shortcuts/金吉測試.txt`。私人聊天將於本機記憶體 0.01 秒略過不落盤。
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    /* ==========================================================================
-       1. STORAGE CONSTANTS & DEFAULT STATE FACTORY
-       ========================================================================== */
-    const STORAGE_KEY = 'kinkichi_v7_3_vault';
-    const BASE_EARLIER_MONTH_SPEND = 12251;
-
-    function createDefaultState() {
-      return {
-        version: '7.5',
-        isPro: false,
-        patina: false,
-        vaultTab: 'glaze',
-        showPersonaAmount: false,
-        memoDismissed: false,
-        sandboxStates: { ins1: true, ins2: true },
-        equipped: {
-          glaze: 'white_porcelain',
-          charm: 'gold_bell',
-          base: 'walnut_tray',
-          seal: 'seal_wealth'
+    // --- STATE ---
+    const state = {
+      isPro: false,
+      patina: false,
+      vaultTab: 'glaze',
+      showPersonaAmount: false,
+      equipped: {
+        glaze: 'white_porcelain',
+        charm: 'gold_bell',
+        base: 'walnut_tray',
+        seal: 'seal_wealth'
+      },
+      unlocked: new Set([
+        'white_porcelain', 'gold_bell', 'edo_koban',
+        'no_base', 'walnut_tray', 'seal_wealth'
+      ]),
+      pending: [
+        { id: 'p1', title: '台新銀行 LINE 推播（缺金額）', desc: '「您剛剛使用台新信用卡消費，請使用手機查看詳細內容…」', suggestAmount: 180, note: '偵測與 16:02 阜爾運通 $180 時間相近，可一鍵合併略過' },
+        { id: 'p2', title: 'Apple Pay 感應通知 · 優食台灣', desc: '預授權刷卡通知（已轉譯：Uber Eats）', suggestAmount: 245, note: '確認入帳 NT$ 245（Richart 卡 末碼 8400）' },
+        { id: 'p3', title: '海外延遲請款 · Coupang 酷澎', desc: '刷卡預先授權待請款匯率結算', suggestAmount: 490, note: '確認入帳 NT$ 490（玉山 U Bear 網購 3%）' },
+        { id: 'p4', title: 'OPEN POINT 條碼通知', desc: '7-ELEVEN 門市消費點數累點通知', suggestAmount: 65, note: '確認入帳 NT$ 65 或略過純集點通知' }
+      ],
+      transactions: [
+        {
+          id: 't1',
+          merchant: '城市車旅停車',
+          rawMerchant: '阜爾運通股份有限公司',
+          meta: '12/22 16:02 · Richart 卡 8400 × LINE Pay',
+          gross: 180,
+          net: 180,
+          cueType: 'clean',
+          cueText: '雙通知已合併',
+          detail: '已自動縫合 16:02「LINE錢包」與「Richart Life 末碼 8400」兩則推播，並由母公司「阜爾運通」白話轉譯為城市車旅停車費（歸入必要交通）。'
         },
-        unlocked: [
-          'white_porcelain', 'gold_bell', 'edo_koban',
-          'no_base', 'walnut_tray', 'seal_wealth'
-        ],
-        // Pre-seeded fingerprints matching the 3 real 12/22 expenses + 1 pending no-amount alert
-        importedFingerprints: [
-          'fp|8400|12/22-16:02|180',
-          'fp|8400|12/22-15:36|29',
-          'fp|8400|12/22-11:13|60',
-          'fp|lp|阜爾運通股份有限公司|180',
-          'fp|lp|黑松股份有限公司|29',
-          'fp|lp|城市車旅|60',
-          'fp|pending|台新無金額推播_預設'
-        ],
-        lastSavedAt: null,
-        lastImportedFile: null,
-        pending: [
-          { id: 'p1', fp: 'fp|pending|台新無金額推播_預設', title: '台新銀行 LINE 推播（缺金額）', desc: '「您剛剛使用台新信用卡消費，請使用手機查看詳細內容…」', suggestAmount: 180, note: '偵測與 16:02 阜爾運通 $180 時間相近，可一鍵合併略過' },
-          { id: 'p2', title: 'Apple Pay 感應通知 · 優食台灣', desc: '預授權刷卡通知（已轉譯：Uber Eats）', suggestAmount: 245, note: '確認入帳 NT$ 245（Richart 卡 末碼 8400）' },
-          { id: 'p3', title: '海外延遲請款 · Coupang 酷澎', desc: '刷卡預先授權待請款匯率結算', suggestAmount: 490, note: '確認入帳 NT$ 490（玉山 U Bear 網購 3%）' },
-          { id: 'p4', title: 'OPEN POINT 條碼通知', desc: '7-ELEVEN 門市消費點數累點通知', suggestAmount: 65, note: '確認入帳 NT$ 65 或略過純集點通知' }
-        ],
-        transactions: [
-          {
-            id: 't1',
-            merchant: '城市車旅停車',
-            rawMerchant: '阜爾運通股份有限公司',
-            meta: '12/22 16:02 · Richart 卡 8400 × LINE Pay',
-            gross: 180,
-            net: 180,
-            intent: 'need',
-            reward: 4,
-            cueType: 'clean',
-            cueText: '雙通知已合併',
-            detail: '已自動縫合 16:02「LINE錢包」與「Richart Life 末碼 8400」兩則推播，並由母公司「阜爾運通」白話轉譯為城市車旅停車費（歸入必要交通）。'
-          },
-          {
-            id: 't2',
-            merchant: '販賣機飲品（黑松）',
-            rawMerchant: '黑松股份有限公司',
-            meta: '12/22 15:36 · Richart 卡 8400 × LINE Pay',
-            gross: 29,
-            net: 29,
-            intent: 'want',
-            reward: 1,
-            cueType: 'opt',
-            cueText: '· 可優化',
-            detail: '由「黑松股份有限公司」小額規則自動轉譯。本次經 LINE Pay 約享 2.3%；若機台支援 TWQR 掃碼，下次改開台新 Pay「Pay 著刷」最高可達 3.8%。'
-          },
-          {
-            id: 't3',
-            merchant: '城市車旅（早場停車）',
-            rawMerchant: '城市車旅',
-            meta: '12/22 11:13 · Richart 卡 8400 × LINE Pay',
-            gross: 60,
-            net: 60,
-            intent: 'need',
-            reward: 1,
-            cueType: 'clean',
-            cueText: '雙通知已合併',
-            detail: '已自動合併 LINE錢包 NT$ 60 與 Richart Life 11:13 刷卡通知，避免雙重記帳。'
-          },
-          {
-            id: 't4',
-            merchant: '築間幸福鍋物',
-            rawMerchant: '築間餐飲事業股份有限公司',
-            meta: '12/21 19:40 · 國泰 CUBE 卡（樂饗購 3%）',
-            gross: 1680,
-            net: 1680,
-            intent: 'want',
-            reward: 50,
-            splitDone: false,
-            cueType: 'opt',
-            cueText: '· 可分帳',
-            detail: '聚餐代墊總額 NT$ 1,680（Gross 全額計入信用卡回饋門檻；啟動雙軌分帳後，首頁圓環僅計個人實支 Net 金額）。'
-          },
-          {
-            id: 't5',
-            merchant: '全聯福利中心',
-            rawMerchant: '全聯實業股份有限公司',
-            meta: '12/20 18:15 · 一般信用卡直刷',
-            gross: 620,
-            net: 620,
-            intent: 'need',
-            reward: 0,
-            cueType: 'guard',
-            cueText: '· 防呆',
-            detail: '台灣卡圈防呆警示：全聯站內直刷多數銀行信用卡列為 0% 排除項目。下次建議改由全支付或 PX Pay 綁定指定加碼卡繞道。'
-          }
-        ],
-        walletCards: [
-          { bank: 'TAISHIN · 主力延續至 2027/12/31', name: 'Richart 卡（7+1 切換刷）', last4: '8400', style: 'metal-titanium', used: 8420, cap: 20000, tag: 'Pay 著刷 3.8% · 超商避開 LINE Pay 0%' },
-          { bank: 'MEGA · 網購輔攻（至 2026/12/31 待複核）', name: 'e秒刷鈦金卡', last4: '5512', style: 'metal-pearl', used: 5890, cap: 8000, tag: '網購最高 3% · 滿 $3,000 自動分期 0% 地雷' },
-          { bank: 'DBS · 海外保費（至 2026/12/31 待複核）', name: 'eco 永續卡', last4: '1098', style: 'metal-slate', used: 9150, cap: 15000, tag: '日韓泰歐美最高 5% · 全聯 0% 排除' },
-          { bank: 'YUANTA · 停車禮遇（至 2026/12/31 待複核）', name: '分享黑啤卡', last4: '0000', style: 'metal-pearl', used: 6400, cap: 12888, tag: '前月滿 $12,888 享每日 1 小時免費停車' }
-        ],
-        payMethods: [
-          { name: 'LINE Pay', on: true },
-          { name: '台新 Pay (TWQR)', on: true },
-          { name: 'Apple Pay', on: true },
-          { name: '全支付', on: true },
-          { name: '街口支付', on: true },
-          { name: 'OPEN POINT', on: false }
-        ]
-      };
-    }
-
-    let state = loadStateFromVault();
-
-    /* ==========================================================================
-       2. PERSISTENT LOCAL VAULT ENGINE (Safe LocalStorage + JSON Export/Import)
-       ========================================================================== */
-    function formatTimeHHMM(isoStr) {
-      if (!isoStr) return '剛剛';
-      try {
-        const d = new Date(isoStr);
-        const hh = String(d.getHours()).padStart(2, '0');
-        const mm = String(d.getMinutes()).padStart(2, '0');
-        return `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
-      } catch (e) {
-        return '剛剛';
-      }
-    }
-
-    function loadStateFromVault() {
-      const fallback = createDefaultState();
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          fallback.unlockedSet = new Set(fallback.unlocked);
-          return fallback;
+        {
+          id: 't2',
+          merchant: '販賣機飲品（黑松）',
+          rawMerchant: '黑松股份有限公司',
+          meta: '12/22 15:36 · Richart 卡 8400 × LINE Pay',
+          gross: 29,
+          net: 29,
+          cueType: 'opt',
+          cueText: '· 可優化',
+          detail: '由「黑松股份有限公司」小額規則自動轉譯。本次經 LINE Pay 約享 2.3%；若機台支援 TWQR 掃碼，下次改開台新 Pay「Pay 著刷」最高可達 3.8%。'
+        },
+        {
+          id: 't3',
+          merchant: '城市車旅（早場停車）',
+          rawMerchant: '城市車旅',
+          meta: '12/22 11:13 · Richart 卡 8400 × LINE Pay',
+          gross: 60,
+          net: 60,
+          cueType: 'clean',
+          cueText: '雙通知已合併',
+          detail: '已自動合併 LINE錢包 NT$ 60 與 Richart Life 11:13 刷卡通知，避免雙重記帳。'
+        },
+        {
+          id: 't4',
+          merchant: '築間幸福鍋物',
+          rawMerchant: '築間餐飲事業股份有限公司',
+          meta: '12/21 19:40 · 國泰 CUBE 卡（樂饗購 3%）',
+          gross: 1680,
+          net: 1680,
+          splitDone: false,
+          cueType: 'opt',
+          cueText: '· 可分帳',
+          detail: '聚餐代墊總額 NT$ 1,680（Gross 全額計入信用卡回饋門檻；啟動雙軌分帳後，首頁圓環僅計個人實支 Net 金額）。'
+        },
+        {
+          id: 't5',
+          merchant: '全聯福利中心',
+          rawMerchant: '全聯實業股份有限公司',
+          meta: '12/20 18:15 · 一般信用卡直刷',
+          gross: 620,
+          net: 620,
+          cueType: 'guard',
+          cueText: '· 防呆',
+          detail: '台灣卡圈防呆警示：全聯站內直刷多數銀行信用卡列為 0% 排除項目。下次建議改由全支付或 PX Pay 綁定指定加碼卡繞道。'
         }
-        const parsed = JSON.parse(raw);
-        const merged = Object.assign({}, fallback, parsed);
-        merged.equipped = Object.assign({}, fallback.equipped, parsed.equipped || {});
-        merged.sandboxStates = Object.assign({}, fallback.sandboxStates, parsed.sandboxStates || {});
-        merged.unlocked = Array.isArray(parsed.unlocked) ? parsed.unlocked : fallback.unlocked;
-        merged.unlockedSet = new Set(merged.unlocked);
-        merged.importedFingerprints = Array.isArray(parsed.importedFingerprints) ? parsed.importedFingerprints : fallback.importedFingerprints;
-        merged.transactions = Array.isArray(parsed.transactions) ? parsed.transactions : fallback.transactions;
-        merged.pending = Array.isArray(parsed.pending) ? parsed.pending : fallback.pending;
-        merged.walletCards = Array.isArray(parsed.walletCards) ? parsed.walletCards : fallback.walletCards;
-        merged.payMethods = Array.isArray(parsed.payMethods) ? parsed.payMethods : fallback.payMethods;
-        return merged;
-      } catch (err) {
-        fallback.unlockedSet = new Set(fallback.unlocked);
-        return fallback;
-      }
-    }
+      ],
+      walletCards: [
+        { bank: 'TAISHIN · 延續至 2027/12/31', name: 'Richart 卡（7+1 切換刷）', last4: '8400', style: 'metal-titanium', used: 8420, cap: 20000, tag: 'Pay 著刷 3.8% · 超商避開 LINE Pay 0%' },
+        { bank: 'MEGA · 至 2026/12/31 待複核', name: 'e秒刷鈦金卡', last4: '5512', style: 'metal-pearl', used: 5890, cap: 8000, tag: '網購最高 3% · 滿 $3,000 分期 0% 提醒' },
+        { bank: 'DBS · 至 2026/12/31 待複核', name: 'eco 永續卡', last4: '1098', style: 'metal-slate', used: 9150, cap: 15000, tag: '日韓泰歐美最高 5% · 全聯 0% 排除' },
+        { bank: 'YUANTA · 至 2026/12/31 待複核', name: '分享黑啤卡', last4: '0000', style: 'metal-pearl', used: 6400, cap: 12888, tag: '前月滿 $12,888 享每日 1 小時免費停車' }
+      ],
+      payMethods: [
+        { name: 'LINE Pay', on: true },
+        { name: '台新 Pay (TWQR)', on: true },
+        { name: 'Apple Pay', on: true },
+        { name: '全支付', on: true },
+        { name: '街口支付', on: true },
+        { name: 'OPEN POINT', on: false }
+      ]
+    };
 
-    function saveVault() {
-      try {
-        state.unlocked = Array.from(state.unlockedSet);
-        state.lastSavedAt = new Date().toISOString();
-        const serializable = Object.assign({}, state);
-        delete serializable.unlockedSet;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
-      } catch (err) {
-        // Ignore sandbox storage restriction silently
-      }
-      updateVaultStatusLabels();
-    }
-
-    function updateVaultStatusLabels() {
-      const tStr = state.lastSavedAt ? formatTimeHHMM(state.lastSavedAt) : '即時';
-      const homeFn = document.getElementById('homeSaveFootnote');
-      const parserFn = document.getElementById('parserSaveFootnote');
-      const savedLbl = document.getElementById('vaultLastSavedLabel');
-      const fpLbl = document.getElementById('fpCountLabel');
-
-      if (homeFn) homeFn.textContent = `本機自動存檔已啟用（最後儲存 ${tStr}）· 關閉網頁資料不流失`;
-      if (parserFn) parserFn.textContent = `本機自動存檔已啟用 · 已記憶 ${state.importedFingerprints.length} 筆去重指紋`;
-      if (savedLbl) savedLbl.textContent = `最後存檔 ${tStr}`;
-      if (fpLbl) fpLbl.textContent = String(state.importedFingerprints.length);
-    }
-
-    function exportVaultJson() {
-      try {
-        state.unlocked = Array.from(state.unlockedSet);
-        const payload = Object.assign({}, state);
-        delete payload.unlockedSet;
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const now = new Date();
-        const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
-        a.href = url;
-        a.download = `kinkichi_backup_${ymd}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('已匯出金吉本機帳本 JSON 備份檔');
-      } catch (err) {
-        showToast('匯出失敗，請稍後再試');
-      }
-    }
-
-    function handleJsonRestoreSelected(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        try {
-          const parsed = JSON.parse(String(evt.target.result || '{}'));
-          if (!Array.isArray(parsed.transactions)) throw new Error('Invalid schema');
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-          state = loadStateFromVault();
-          saveVault();
-          syncAllUI();
-          closeSheet('walletSettingSheet');
-          showToast('已成功還原本機帳本與器物典藏');
-        } catch (err) {
-          showToast('備份檔格式不符，無法還原');
-        }
-      };
-      reader.readAsText(file, 'UTF-8');
-      e.target.value = '';
-    }
-
-    let resetConfirmArmed = false;
-    let resetConfirmTimer = null;
-    function handleResetVaultTap() {
-      const btn = document.getElementById('resetVaultBtn');
-      if (!resetConfirmArmed) {
-        resetConfirmArmed = true;
-        btn.classList.add('danger');
-        btn.textContent = '再次點擊確認重置';
-        clearTimeout(resetConfirmTimer);
-        resetConfirmTimer = setTimeout(() => {
-          resetConfirmArmed = false;
-          btn.classList.remove('danger');
-          btn.textContent = '重置回初始示範資料';
-        }, 4000);
-        return;
-      }
-      resetConfirmArmed = false;
-      clearTimeout(resetConfirmTimer);
-      btn.classList.remove('danger');
-      btn.textContent = '重置回初始示範資料';
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      state = createDefaultState();
-      state.unlockedSet = new Set(state.unlocked);
-      saveVault();
-      document.getElementById('parseResultBox').style.display = 'none';
-      document.getElementById('txtFileStatus').textContent = '支援點擊選檔或拖曳放入 · 自動增量去重，不重複寫入舊帳';
-      syncAllUI();
-      closeSheet('walletSettingSheet');
-      showToast('已重置回初始示範帳本');
-    }
-
-    /* ==========================================================================
-       3. CATALOGUES (4-Slot Artifacts, Scenes, Visual Cards & Parent Company Dict)
-       ========================================================================== */
     const ARTIFACTS = {
       glaze: [
         { id: 'white_porcelain', name: '溫潤白瓷', color: '#FAF8F3', prov: '2026.12 初始典藏 · 瀨戶燒骨瓷質感', cond: '初始器物' },
@@ -1723,41 +1339,26 @@
       ]
     };
 
-    const PX_PXPAY_RE = /全聯行動會員消費通知|pxpay/i;
-    const OPENPOINT_INVOICE_RE = /發票日誌/;
-    const EXTRA_NOISE_RE = /(電支雞|累積零頭|買基金|交換禮物|聖誕買禮物|快來搶|數量有限|今天開跑|點數可以兌換|放大活動|穩定幣|外資賣超|投信賣超|自營商賣超|整理包|法律風險|EZ\s*WAY|申報相符|拼多多|集運|包裹已準備清關)/i;
-
-    const PARENT_COMPANY_DICT = [
-      { match: /阜爾運通/, label: '城市車旅停車', intent: 'need', note: '由母公司「阜爾運通」自動轉譯為城市車旅停車費（歸入必要交通）。' },
-      { match: /黑松股份有限公司/, maxAmt: 65, label: '販賣機飲品（黑松）', intent: 'want', opt: true, note: '由「黑松股份有限公司」小額規則自動轉譯。若機台支援 TWQR 掃碼，改開台新 Pay 最高可達 3.8%。' },
-      { match: /城市車旅/, label: '城市車旅停車', intent: 'need', note: '已自動歸入必要日常交通停車支出。' },
-      { match: /優食台灣|UBER\s*EATS/i, label: 'Uber Eats 外送', intent: 'want', note: '由「優食台灣」自動白話轉譯；建議直刷餐飲卡避免未領券第三方電支吃掉 MCC 代碼。' },
-      { match: /富胖達|FOODPANDA/i, label: 'foodpanda 外送', intent: 'want', note: '由「富胖達」自動白話轉譯。' },
-      { match: /連加網路/, label: 'LINE Pay 線上特店', intent: 'want', note: '由「連加網路」自動白話轉譯。' },
-      { match: /九易宇軒/, label: '91APP 品牌網購', intent: 'want', note: '由「九易宇軒（91APP）」自動白話轉譯，適用網購卡加碼。' },
-      { match: /統一超商|7-ELEVEN/i, label: '7-ELEVEN 超商', intent: 'need', guard: true, note: '超商防呆提醒：實體信用卡直刷多為 0%，確認走指定電支條碼繞道始享回饋。' },
-      { match: /全家便利|FamilyMart/i, label: '全家便利商店', intent: 'need', guard: true, note: '超商防呆提醒：實體信用卡直刷多為 0%，建議綁定指定電支繞道。' },
-      { match: /全聯/, label: '全聯福利中心', intent: 'need', guard: true, note: '全聯防呆警示：8 大主力行信用卡於全聯直刷皆為 0%，建議改用全支付連結銀行帳戶。' }
-    ];
-
-    // Includes the 3 historical 12/22 expenses (to test deduplication) + 1 brand-new 12/23 expense!
     const REAL_MIXED_SAMPLE = [
       "Cindy\n忘記丟一般垃圾的會是你嗎\nLINE",
       "街口支付\n陽信開戶送$300，百貨日再折$200！街利存帳戶餘額達新台幣 50,000 元享最高2.5%回饋",
       "Sophia-尚博\n年底前買才是優惠價160,000\nLINE",
       "星展Card+\n【最長可分120期還款】月付最低NT$486起，首期利率0.01%起",
+      "LINE錢包\nLINE Pay 付款 NT$ 60\n付款完成。\n商店名稱: 城市車旅",
+      "Richart Life\n【信用卡消費通知】您的Richart卡(末四碼8400)於12/22-11:13刷卡消費約新臺幣60元",
+      "LINE錢包\nLINE Pay 付款 NT$ 29\n付款完成。\n商店名稱: 黑松股份有限公司",
+      "Richart Life\n【信用卡消費通知】您的Richart卡(末四碼8400)於12/22-15:36刷卡消費約新臺幣29元",
       "LINE錢包\nLINE Pay 付款 NT$ 180\n付款完成。\n商店名稱: 阜爾運通股份有限公司",
       "Richart Life\n【信用卡消費通知】您的Richart卡(末四碼8400)於12/22-16:02刷卡消費約新臺幣180元",
-      "LINE錢包\nLINE Pay 付款 NT$ 145\n付款完成。\n商店名稱: 優食台灣股份有限公司",
-      "Richart Life\n【信用卡消費通知】您的Richart卡(末四碼8400)於12/23-12:18刷卡消費約新臺幣145元"
+      "台新銀行\n您剛剛使用台新信用卡消費，請使用手機查看詳細內容，如需申請分期服務，請詳官網。\nLINE"
     ].join("\n\n");
 
     const SCENES = [
       {
         name: '全聯福利中心',
-        win: '全支付（連結指定帳戶）或玉山 Unicard',
-        rate: '最高 3% ~ 4.5%',
-        warn: '防呆警示：台新 Richart、國泰 CUBE 一般方案直刷全聯皆為 0% 排除地雷，請勿直接刷實體卡。'
+        win: '全支付 / PXPay 會員通知通道',
+        rate: '依當期帳戶活動（避開直刷 0%）',
+        warn: '防呆警示：台新 Richart、兆豐 e秒刷、星展 eco 直刷全聯皆為 0% 排除地雷。'
       },
       {
         name: '7-ELEVEN / 全家',
@@ -1789,13 +1390,10 @@
       { bank: '永豐銀行', name: 'DAWAY 卡', nick: '俗稱：LINE Pay 新神卡 · 極簡霧白卡面', swatch: 'linear-gradient(135deg,#FAF9F5,#E3DFD5)', last4: '6620' },
       { bank: '聯邦銀行', name: '吉鶴卡', nick: '俗稱：日系餐廳／日本 Apple Pay 神卡 · 香檳金鶴紋', swatch: 'linear-gradient(135deg,#F2E7D3,#D7BE96)', last4: '7718' },
       { bank: '玉山銀行', name: 'Unicard', nick: '俗稱：百大特店任意選新卡 · 溫潤珍珠白', swatch: 'linear-gradient(135deg,#F5F7FA,#DCE2EA)', last4: '3190' },
-      { bank: '滙豐銀行', name: 'Live+ 現金回饋卡', nick: '俗稱：黑紅餐飲外送神卡 · 自動扣繳最高 4.88%', swatch: 'linear-gradient(135deg,#262221,#5C241F)', last4: '8821' },
       { bank: '只記得銀行', name: '中國信託通用卡（免填卡名）', nick: '逃生門：先以銀行基礎規則防呆，日後抓到末四碼再自動認親', swatch: 'linear-gradient(135deg,#2F4F4F,#1E3333)', last4: '0000' }
     ];
 
-    /* ==========================================================================
-       4. RENDER 184px KINKICHI SCULPTURE SVG
-       ========================================================================== */
+    // --- RENDER KINKICHI 184px SVG SCULPTURE ---
     function renderKinkichiSVG() {
       const g = state.equipped.glaze;
       const c = state.equipped.charm;
@@ -1812,6 +1410,7 @@
       };
       const pal = palettes[g] || palettes.white_porcelain;
 
+      // Pedestal SVG
       let baseSVG = `<ellipse cx="100" cy="176" rx="54" ry="8" fill="rgba(28,27,24,0.08)" />`;
       if (b === 'walnut_tray') {
         baseSVG = `
@@ -1832,6 +1431,7 @@
         `;
       }
 
+      // Patina Crackle Lines
       const crackleSVG = state.patina ? `
         <g stroke="#C8A560" stroke-width="0.75" opacity="0.62" fill="none">
           <path d="M78 62 L86 72 L81 83 M86 72 L96 74" />
@@ -1840,6 +1440,7 @@
         </g>
       ` : '';
 
+      // Chest Charm SVG
       let charmSVG = '';
       if (c === 'gold_bell') {
         charmSVG = `
@@ -1885,6 +1486,7 @@
         `;
       }
 
+      // Ambient Financial Cue: Champagne Gold Micro-Scroll when pending >= 3
       const scrollSVG = hasScroll ? `
         <g transform="translate(54, 78) rotate(-14)" title="待確認帳務提醒卷軸">
           <rect x="-13" y="-4.5" width="26" height="9" rx="3" fill="#F5E6C4" stroke="#B39152" stroke-width="1"/>
@@ -1894,7 +1496,7 @@
         </g>
       ` : '';
 
-      document.getElementById('kinkichiStage').innerHTML = `
+      const svg = `
         <svg viewBox="0 0 200 192" width="184" height="184" aria-label="金吉瓷器招財貓">
           <defs>
             <linearGradient id="porcelainBody" x1="0.2" y1="0.05" x2="0.85" y2="0.95">
@@ -1909,27 +1511,34 @@
 
           ${baseSVG}
 
+          <!-- Torso -->
           <path d="M60 108 C54 134 58 164 76 168 L124 168 C142 164 146 134 140 108 Z"
                 fill="url(#porcelainBody)" stroke="${pal.stroke}" stroke-width="1.3" />
 
+          <!-- Head & Ears -->
           <path d="M64 68 L62 34 C62 30 68 29 73 34 L86 48 C95 46 105 46 114 48 L127 34 C132 29 138 30 138 34 L136 68 C143 82 138 104 100 106 C62 104 57 82 64 68 Z"
                 fill="url(#porcelainBody)" stroke="${pal.stroke}" stroke-width="1.3" />
 
+          <!-- Inner Ears -->
           <path d="M67 56 L66 39 L79 50 Z" fill="${pal.earIn}" opacity="0.78"/>
           <path d="M133 56 L134 39 L121 50 Z" fill="${pal.earIn}" opacity="0.78"/>
 
+          <!-- Porcelain Specular Glaze Highlight -->
           <path d="M73 56 Q84 50 95 52" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.55" fill="none"/>
           <path d="M128 120 Q133 138 127 154" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.38" fill="none"/>
 
           ${crackleSVG}
 
+          <!-- Calm Curved Eyes & Nose -->
           <path d="M78 74 Q85 69 92 74" stroke="${pal.eye}" stroke-width="1.6" stroke-linecap="round" fill="none"/>
           <path d="M108 74 Q115 69 122 74" stroke="${pal.eye}" stroke-width="1.6" stroke-linecap="round" fill="none"/>
           <path d="M97 82 L103 82 L100 85 Z" fill="${pal.collar}"/>
           <path d="M94 88 Q100 92 106 88" stroke="${pal.eye}" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.75"/>
 
+          <!-- Collar -->
           <path d="M69 104 Q100 115 131 104" stroke="${pal.collar}" stroke-width="4" stroke-linecap="round" fill="none"/>
 
+          <!-- Raised Left Beckoning Paw -->
           <g class="paw-group paw-anim">
             <path d="M64 114 C48 106 46 80 56 72 C64 66 72 74 70 88 L69 106"
                   fill="url(#porcelainBody)" stroke="${pal.stroke}" stroke-width="1.3"/>
@@ -1937,6 +1546,7 @@
             ${scrollSVG}
           </g>
 
+          <!-- Resting Right Paw & Lower Paws -->
           <path d="M134 116 C142 126 138 148 126 152 C119 154 116 146 120 136"
                 fill="url(#porcelainBody)" stroke="${pal.stroke}" stroke-width="1.2"/>
           <ellipse cx="83" cy="166" rx="11" ry="5" fill="url(#porcelainBody)" stroke="${pal.stroke}" stroke-width="1.1"/>
@@ -1945,6 +1555,7 @@
           ${charmSVG}
         </svg>
       `;
+      document.getElementById('kinkichiStage').innerHTML = svg;
     }
 
     function triggerCatTap() {
@@ -1952,74 +1563,43 @@
       renderVaultGrid();
     }
 
-    /* ==========================================================================
-       5. LEDGER, RING METRICS & PENDING INBOX
-       ========================================================================== */
+    // --- LEDGER RENDERING ---
     function renderLedger() {
       const box = document.getElementById('ledgerList');
-      let netSum = BASE_EARLIER_MONTH_SPEND;
-      let needSum = 9211; // earlier month base need
-      let wantSum = 3040; // earlier month base want
-      let guardReward = 586;
-
+      let netSum = 12251; // base earlier month spend
       box.innerHTML = state.transactions.map(tx => {
         netSum += tx.net;
-        if (tx.intent === 'want') wantSum += tx.net;
-        else needSum += tx.net;
-        guardReward += (tx.reward || 0);
-
         const splitBtn = (tx.id === 't4' && !tx.splitDone)
           ? `<button class="subtle-btn" onclick="applySplitBill(event, '${tx.id}')">啟動 2 人雙軌分帳（Gross $1,680 / Net $840）</button>`
           : (tx.id === 't4' && tx.splitDone ? `<div style="margin-top:8px; color:var(--emerald-need); font-size:11.5px;">已完成 2 人雙軌分帳 · 額度計 $1,680 ／ 個人實支計 $840</div>` : '');
-
         return `
           <div class="tx-item" id="row-${tx.id}">
             <div class="tx-row" onclick="toggleOpen('row-${tx.id}')">
               <div class="tx-main">
-                <span class="tx-merchant">${escapeHtml(tx.merchant)}</span>
-                <span class="tx-meta">${escapeHtml(tx.meta)}</span>
+                <span class="tx-merchant">${tx.merchant}</span>
+                <span class="tx-meta">${tx.meta}</span>
               </div>
-              <div class="tx-right num">
+              <div class="tx-right">
                 <span class="tx-amount">NT$ ${tx.net.toLocaleString()}</span>
-                <span class="tx-cue ${tx.cueType}">${escapeHtml(tx.cueText)}</span>
+                <span class="tx-cue ${tx.cueType}">${tx.cueText}</span>
               </div>
             </div>
             <div class="tx-detail">
               <div class="detail-line">
                 <span>原始特店名稱</span>
-                <span>${escapeHtml(tx.rawMerchant)}</span>
+                <span>${tx.rawMerchant}</span>
               </div>
-              <div class="detail-line num">
+              <div class="detail-line">
                 <span>信用卡額度認列 (Gross)</span>
                 <span>NT$ ${tx.gross.toLocaleString()}</span>
               </div>
-              <div class="detail-note">${escapeHtml(tx.detail)}</div>
+              <div class="detail-note">${tx.detail}</div>
               ${splitBtn}
             </div>
           </div>
         `;
       }).join('');
-
-      const total = needSum + wantSum;
-      const nPct = total > 0 ? Math.round((needSum / total) * 100) : 68;
-      const wPct = 100 - nPct;
-
       document.getElementById('heroNetTotal').textContent = netSum.toLocaleString();
-      document.getElementById('needPct').textContent = String(nPct);
-      document.getElementById('wantPct').textContent = String(wPct);
-      document.getElementById('guardedTotal').textContent = guardReward.toLocaleString();
-      const wkEl = document.getElementById('weeklyGuardVal');
-      if (wkEl) wkEl.textContent = guardReward.toLocaleString();
-
-      // Update SVG dual ring
-      const circ = 647;
-      const gap = 14;
-      const avail = circ - gap * 2;
-      const nArc = Math.round((nPct / 100) * avail);
-      const wArc = Math.max(0, avail - nArc);
-      document.getElementById('ringNeed').setAttribute('stroke-dasharray', `${nArc} ${circ}`);
-      document.getElementById('ringWant').setAttribute('stroke-dasharray', `${wArc} ${circ}`);
-      document.getElementById('ringWant').setAttribute('stroke-dashoffset', `${-(nArc + gap)}`);
     }
 
     function applySplitBill(e, id) {
@@ -2030,11 +1610,13 @@
       tx.net = Math.round(tx.gross / 2);
       tx.cueType = 'clean';
       tx.cueText = '實支 $840';
-      saveVault();
+      document.getElementById('needPct').textContent = '71';
+      document.getElementById('wantPct').textContent = '29';
       renderLedger();
       unlockArtifact('charm', 'mizuhiki_knot', '雙軌分帳達成 · 已為金吉典藏並佩掛「水引梅結」');
     }
 
+    // --- PENDING INBOX ---
     function renderPending() {
       const bar = document.getElementById('pendingBar');
       const txt = document.getElementById('pendingBarText');
@@ -2053,10 +1635,10 @@
       } else {
         container.innerHTML = state.pending.map(item => `
           <div class="paper-sheet" style="padding:14px 16px; margin-bottom:10px;">
-            <div style="font-size:13.5px; color:var(--ink-primary); font-weight:500;">${escapeHtml(item.title)}</div>
-            <div style="font-size:11.5px; color:var(--ink-muted); margin:4px 0;">${escapeHtml(item.desc)}</div>
-            <div style="font-size:12px; color:var(--gold-champagne); margin-bottom:10px;">${escapeHtml(item.note)}</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div style="font-size:13.5px; color:var(--ink-primary); font-weight:500;">${item.title}</div>
+            <div style="font-size:11.5px; color:var(--ink-muted); margin:4px 0;">${item.desc}</div>
+            <div style="font-size:12px; color:var(--gold-champagne); margin-bottom:10px;">${item.note}</div>
+            <div style="display:flex; gap:8px;">
               <button class="subtle-btn primary" style="margin-top:0;" onclick="resolvePending('${item.id}', true)">確認入帳 NT$ ${item.suggestAmount}</button>
               <button class="subtle-btn" style="margin-top:0;" onclick="resolvePending('${item.id}', false)">合併／略過</button>
             </div>
@@ -2077,402 +1659,121 @@
           id: 'tp_' + Date.now(),
           merchant: item.title.replace('Apple Pay 感應通知 · ', '').replace('海外延遲請款 · ', ''),
           rawMerchant: item.desc,
-          meta: '已核對入帳 · 本機帳本',
+          meta: '剛剛核對入帳 · Richart / 主力卡',
           gross: item.suggestAmount,
           net: item.suggestAmount,
-          intent: 'need',
-          reward: Math.max(1, Math.round(item.suggestAmount * 0.023)),
           cueType: 'clean',
           cueText: '已核對',
           detail: item.note
         });
+        renderLedger();
       }
 
-      saveVault();
-      renderLedger();
       renderPending();
-
-      if (state.pending.length <= 2 && !state.unlockedSet.has('jade_omamori')) {
+      if (state.pending.length <= 2 && !state.unlocked.has('jade_omamori')) {
         unlockArtifact('charm', 'jade_omamori', '收件匣降至 2 筆 · 微卷軸已收起並典藏「翡翠御守」');
       } else {
-        showToast(addToLedger ? '已核對寫入正式對帳單並自動存檔' : '已靜默略過重複通知');
+        showToast(addToLedger ? '已核對寫入正式對帳單' : '已靜默略過重複通知');
       }
     }
 
-    /* ==========================================================================
-       6. v7.3 DIRECT .TXT FILE READER & INCREMENTAL DEDUPE PARSER ENGINE
-       ========================================================================== */
-    function triggerTxtFilePicker() {
-      const inp = document.getElementById('txtFileInput');
-      inp.value = '';
-      inp.click();
-    }
-
-    function handleTxtDragOver(e) {
-      e.preventDefault();
-      document.getElementById('txtDropzone').classList.add('dragover');
-    }
-
-    function handleTxtDragLeave(e) {
-      e.preventDefault();
-      document.getElementById('txtDropzone').classList.remove('dragover');
-    }
-
-    function handleTxtDrop(e) {
-      e.preventDefault();
-      document.getElementById('txtDropzone').classList.remove('dragover');
-      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (file) readTxtFileObject(file);
-    }
-
-    function handleTxtFileSelected(e) {
-      const file = e.target.files && e.target.files[0];
-      if (file) readTxtFileObject(file);
-    }
-
-    function readTxtFileObject(file) {
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const content = String(evt.target.result || '');
-        document.getElementById('rawInput').value = content;
-        const nowStr = formatTimeHHMM(new Date().toISOString());
-        state.lastImportedFile = `${file.name} (${nowStr})`;
-        document.getElementById('txtFileStatus').textContent = `已讀取：${file.name}（${nowStr}）· 已執行增量去重寫入`;
-        runSmartParser(file.name);
-      };
-      reader.onerror = function() {
-        showToast('讀取 .txt 檔案失敗，請確認檔案為純文字格式');
-      };
-      reader.readAsText(file, 'UTF-8');
-    }
-
+    // --- SMART PARSER ENGINE ---
     function resetSampleText() {
       document.getElementById('rawInput').value = REAL_MIXED_SAMPLE;
-      document.getElementById('txtFileStatus').textContent = '已載入實測混合樣本（含 1 筆舊帳去重測試 ＋ 1 筆新消費）';
-      showToast('已載入實測混合樣本，請按「解析並寫入帳本」測試增量入帳');
     }
 
-    function translateMerchant(rawShop, amount) {
-      const cleaned = (rawShop || '特店消費').replace(/[\u2068\u2069]/g, '').trim();
-      for (const rule of PARENT_COMPANY_DICT) {
-        if (rule.match.test(cleaned)) {
-          if (rule.maxAmt && amount > rule.maxAmt) continue;
-          return {
-            friendly: rule.label,
-            intent: rule.intent || 'need',
-            cueType: rule.guard ? 'guard' : (rule.opt ? 'opt' : 'clean'),
-            cueText: rule.guard ? '· 防呆' : (rule.opt ? '· 可優化' : '自動轉譯'),
-            note: rule.note
-          };
-        }
-      }
-      return {
-        friendly: cleaned,
-        intent: 'need',
-        cueType: 'clean',
-        cueText: '自動入帳',
-        note: '由通知智慧解析自動歸檔並存入本機。'
-      };
-    }
+    function runSmartParser() {
+      const raw = document.getElementById('rawInput').value.trim();
+      if (!raw) return;
 
-    function hasFingerprint(fp) {
-      return state.importedFingerprints.includes(fp);
-    }
-
-    function registerFingerprint(fp) {
-      if (fp && !state.importedFingerprints.includes(fp)) {
-        state.importedFingerprints.push(fp);
-      }
-    }
-
-    function runSmartParser(sourceLabel) {
-      const raw = (document.getElementById('rawInput').value || '').replace(/\r\n/g, '\n').trim();
-      if (!raw) {
-        showToast('請先選取 .txt 檔案或貼上通知文字');
-        return;
-      }
-
-      const blocks = raw.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+      const blocks = raw.split(/\n\s*\n/);
       let noiseCount = 0;
-      let skippedOldCount = 0;
-      let newPendingCount = 0;
+      const linePayMap = [];
+      const bankAlerts = [];
+      const pendingAlerts = [];
 
-      const linePayItems = [];
-      const bankCardItems = [];
-      const genericPaymentItems = [];
+      const promoNoiseRe = /(開戶送|再折|任務提醒|月付最低|分120期|抽\s*\$|點數換|福袋|優惠價\s*160,000|一般垃圾|已傳送貼圖)/i;
+      const parentDict = [
+        { match: /阜爾運通/, label: '城市車旅停車（阜爾運通）' },
+        { match: /黑松股份有限公司/, label: '販賣機飲品（黑松）' },
+        { match: /城市車旅/, label: '城市車旅停車' },
+        { match: /優食台灣/, label: 'Uber Eats' },
+        { match: /富胖達/, label: 'foodpanda' }
+      ];
 
-      const promoNoiseRe = /(開戶送|再折|任務提醒|月付最低|分120期|抽\s*\$|點數換|福袋|優惠價\s*160,000|一般垃圾|已傳送貼圖|已傳送照片|已傳送檔案|未接來電|開始了LINE群組通話|生日快樂|直播|到期通知|換機密碼|企業官方帳號|四星球|生醫焦點)/i;
-      const openpointClues = [];
-
-      blocks.forEach((rawBlock, idx) => {
-        const b = rawBlock.replace(/[\u2068\u2069]/g, '');
-        if (promoNoiseRe.test(b) || EXTRA_NOISE_RE.test(b)) {
+      blocks.forEach(b => {
+        if (promoNoiseRe.test(b)) {
           noiseCount++;
           return;
         }
-
-        // PXPay / 全聯行動會員消費通知 whitelist
-        if (PX_PXPAY_RE.test(b)) {
-          const pxAmtM = b.match(/(?:消費金額|總計)\s*\$?\s*([\d,]+)\s*元/);
-          const pxTimeM = b.match(/(?:20\d{2}\/)?(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})/);
-          if (pxAmtM) {
-            genericPaymentItems.push({
-              amount: parseInt(pxAmtM[1].replace(/,/g, ''), 10),
-              last4: 'pxpay',
-              time: pxTimeM ? `${pxTimeM[1]} ${pxTimeM[2]}` : '',
-              rawShop: '全聯福利中心（PXPay 會員通知）',
-              seq: idx
-            });
-            return;
-          }
-        }
-
-        // OPENPOINT 會員消費通知線索（用於跨通道縫合 7-ELEVEN 店名）
-        if (OPENPOINT_INVOICE_RE.test(b)) {
-          const opM = b.match(/20\d{2}\/(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})(?::\d{2})?\s*消費交易，總計\s*([\d,]+)\s*元/);
-          if (opM) {
-            const [m, d] = opM[1].split('/').map(Number);
-            const [hh, mm] = opM[2].split(':').map(Number);
-            openpointClues.push({
-              mins: ((m * 31 + d) * 1440) + (hh * 60 + mm),
-              amount: parseInt(opM[3].replace(/,/g, ''), 10)
-            });
-            return;
-          }
-        }
-
-        // 1. LINE Wallet / LINE Pay Notification
-        const lpMatch = b.match(/LINE Pay 付款\s*NT\$\s*([\d,]+)[\s\S]*?商店名稱[:：]\s*([^\n]+)/i);
+        const lpMatch = b.match(/LINE Pay 付款\s*NT\$\s*([\d,]+)[\s\S]*?商店名稱:\s*([^\n]+)/);
         if (lpMatch) {
-          linePayItems.push({
+          linePayMap.push({
             amount: parseInt(lpMatch[1].replace(/,/g, ''), 10),
-            rawShop: lpMatch[2].trim(),
-            seq: idx,
-            matched: false
+            rawShop: lpMatch[2].trim()
           });
           return;
         }
-
-        // 2. Richart / Taishin Card with Last4 & Timestamp
-        const richartMatch = b.match(/Richart卡\(末四碼(\d{4})\)於([\d/\-:]+)刷卡消費約新臺幣([\d,]+)元/i);
+        const richartMatch = b.match(/Richart卡\(末四碼(\d{4})\)於([\d/\-:]+)刷卡消費約新臺幣([\d,]+)元/);
         if (richartMatch) {
-          bankCardItems.push({
-            bankLabel: 'Richart 卡',
+          bankAlerts.push({
             last4: richartMatch[1],
             time: richartMatch[2],
             amount: parseInt(richartMatch[3].replace(/,/g, ''), 10),
-            seq: idx,
             matched: false
           });
           return;
         }
-
-        // 3. Generic Bank / Mobile Pay / Apple Pay NFC with explicit transaction verb + amount
-        const hasValidTxAnchor = /(刷卡消費|消費通知|付款完成|付款成功|扣款成功|交易成功|Apple Pay|台新\s*Pay|全支付|街口支付|國泰世華|玉山|中國信託|永豐|OPEN\s*POINT)/i.test(b);
-        const strippedCardNo = b.replace(/(?:末四碼|尾數|卡號)\s*\d{4}/g, '');
-        const amtMatch = strippedCardNo.match(/(?:NT\$|NTD|\$|新臺幣|新台幣|金額[:：\s]*)\s*([\d,]+)\s*元?/i);
-
-        if (hasValidTxAnchor && amtMatch) {
-          const amount = parseInt(amtMatch[1].replace(/,/g, ''), 10);
-          if (amount > 0) {
-            const last4M = b.match(/(?:末四碼|尾數)\s*(\d{4})/);
-            const timeM = b.match(/(\d{1,2}\/\d{1,2}[\s\-]+\d{1,2}:\d{2})/);
-            const shopM = b.match(/(?:商店名稱|特店|商家|門市)[:：\s]*([^\n，,。]+)/);
-            genericPaymentItems.push({
-              amount,
-              last4: last4M ? last4M[1] : '',
-              time: timeM ? timeM[1] : '',
-              rawShop: shopM ? shopM[1].trim() : (b.split('\n')[0] || '行動支付特店').slice(0, 22),
-              seq: idx
-            });
-            return;
-          }
-        }
-
-        // 4. No-amount Bank Alert (e.g., Taishin LINE official account)
-        if (/使用台新信用卡消費|信用卡消費通知/.test(b) && !amtMatch) {
-          const pendingFp = 'fp|pending|' + b.replace(/\s+/g, '').slice(0, 36);
-          const alreadyInPending = state.pending.some(p => p.fp === pendingFp || p.title.includes('台新銀行 LINE 推播'));
-          if (alreadyInPending || hasFingerprint(pendingFp)) {
-            skippedOldCount++;
-          } else {
-            registerFingerprint(pendingFp);
-            state.pending.unshift({
-              id: 'p_' + Date.now() + '_' + idx,
-              fp: pendingFp,
-              title: '台新銀行 LINE 推播（缺金額）',
-              desc: '「您剛剛使用台新信用卡消費，請使用手機查看詳細內容…」',
-              suggestAmount: 150,
-              note: '由 .txt 檔案解析入匣 · 可確認金額入帳或與同時間刷卡合併略過'
-            });
-            newPendingCount++;
-          }
+        if (/使用台新信用卡消費/.test(b)) {
+          pendingAlerts.push(b);
           return;
         }
-
         noiseCount++;
       });
 
-      const newlyAddedRecords = [];
-
-      // Pair LINE Pay + Bank Card Dual Notifications by equal amount in proximity
-      linePayItems.forEach(lp => {
-        const mate = bankCardItems.find(a => !a.matched && a.amount === lp.amount && Math.abs(a.seq - lp.seq) <= 10);
+      const mergedRecords = [];
+      linePayMap.forEach(lp => {
+        const mate = bankAlerts.find(a => !a.matched && a.amount === lp.amount);
         if (mate) mate.matched = true;
-
-        const fpBank = mate ? `fp|${mate.last4}|${mate.time}|${lp.amount}` : null;
-        const fpLp = `fp|lp|${lp.rawShop}|${lp.amount}${mate ? '|' + mate.time : ''}`;
-        const legacyLpFp = `fp|lp|${lp.rawShop}|${lp.amount}`;
-
-        if ((fpBank && hasFingerprint(fpBank)) || hasFingerprint(fpLp) || (!mate && hasFingerprint(legacyLpFp))) {
-          skippedOldCount++;
-          return;
-        }
-
-        if (fpBank) registerFingerprint(fpBank);
-        registerFingerprint(fpLp);
-
-        const tr = translateMerchant(lp.rawShop, lp.amount);
-        const timeStr = mate ? mate.time.replace('-', ' ') : formatTimeHHMM(new Date().toISOString());
-        const cardMeta = mate ? `${timeStr} · ${mate.bankLabel} ${mate.last4} × LINE Pay` : `${timeStr} · LINE Pay`;
-
-        const newTx = {
-          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          merchant: tr.friendly,
-          rawMerchant: lp.rawShop,
-          meta: cardMeta,
-          gross: lp.amount,
-          net: lp.amount,
-          intent: tr.intent,
-          reward: Math.max(1, Math.round(lp.amount * 0.023)),
-          cueType: mate && tr.cueType === 'clean' ? 'clean' : tr.cueType,
-          cueText: mate && tr.cueType === 'clean' ? '雙通知已合併' : tr.cueText,
-          detail: (mate ? `已自動縫合「LINE錢包」與「${mate.bankLabel} 末碼 ${mate.last4}」雙通知。` : '') + tr.note
-        };
-
-        state.transactions.unshift(newTx);
-        newlyAddedRecords.push(newTx);
+        let friendly = lp.rawShop;
+        parentDict.forEach(d => { if (d.match.test(lp.rawShop)) friendly = d.label; });
+        mergedRecords.push({
+          shop: friendly,
+          rawShop: lp.rawShop,
+          amount: lp.amount,
+          cardInfo: mate ? `Richart 卡 ${mate.last4} (${mate.time})` : 'LINE Pay 單通知'
+        });
       });
-
-      // Remaining unmatched Bank Card alerts
-      bankCardItems.filter(a => !a.matched).forEach(a => {
-        const fpBank = `fp|${a.last4}|${a.time}|${a.amount}`;
-        if (hasFingerprint(fpBank)) {
-          skippedOldCount++;
-          return;
-        }
-        registerFingerprint(fpBank);
-        const newTx = {
-          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          merchant: `${a.bankLabel}刷卡消費`,
-          rawMerchant: `${a.bankLabel} (末四碼 ${a.last4})`,
-          meta: `${a.time.replace('-', ' ')} · ${a.bankLabel} ${a.last4}`,
-          gross: a.amount,
-          net: a.amount,
-          intent: 'need',
-          reward: Math.max(1, Math.round(a.amount * 0.02)),
-          cueType: 'clean',
-          cueText: '自動入帳',
-          detail: '由銀行刷卡推播直接寫入本機帳本。'
-        };
-        state.transactions.unshift(newTx);
-        newlyAddedRecords.push(newTx);
-      });
-
-      // Generic Bank / Mobile Pay / Apple Pay NFC items (with OPENPOINT ±2m stitch)
-      genericPaymentItems.forEach(g => {
-        const tMatch = (g.time || '').match(/(\d{1,2}\/\d{1,2})[\s\-]+(\d{1,2}:\d{2})/);
-        let gMins = null;
-        if (tMatch) {
-          const [m, d] = tMatch[1].split('/').map(Number);
-          const [hh, mm] = tMatch[2].split(':').map(Number);
-          gMins = ((m * 31 + d) * 1440) + (hh * 60 + mm);
-        }
-        const opMate = gMins !== null ? openpointClues.find(op => op.amount === g.amount && Math.abs(op.mins - gMins) <= 2) : null;
-        if (opMate && !g.rawShop.includes('全聯')) {
-          g.rawShop = '7-ELEVEN 門市消費（OPENPOINT 縫合）';
-        }
-        const fpGen = `fp|gen|${g.rawShop}|${g.time || 'notime'}|${g.amount}`;
-        if (hasFingerprint(fpGen)) {
-          skippedOldCount++;
-          return;
-        }
-        registerFingerprint(fpGen);
-        const tr = translateMerchant(g.rawShop, g.amount);
-        const timeStr = g.time || formatTimeHHMM(new Date().toISOString());
-        const cardStr = g.last4 ? `末碼 ${g.last4}` : '行動感應／電支';
-        const newTx = {
-          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          merchant: tr.friendly,
-          rawMerchant: g.rawShop,
-          meta: `${timeStr} · ${cardStr}`,
-          gross: g.amount,
-          net: g.amount,
-          intent: tr.intent,
-          reward: Math.max(1, Math.round(g.amount * 0.02)),
-          cueType: tr.cueType,
-          cueText: tr.cueText,
-          detail: tr.note
-        };
-        state.transactions.unshift(newTx);
-        newlyAddedRecords.push(newTx);
-      });
-
-      saveVault();
-      renderLedger();
-      renderPending();
 
       const resBox = document.getElementById('parseResultBox');
       resBox.style.display = 'block';
       resBox.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
-          <span style="font-family:var(--serif); font-size:15px; color:var(--ink-primary);">解析與本機寫入完成</span>
-          <span style="font-size:11px; color:var(--ink-muted);">來源：${escapeHtml(sourceLabel || '文字解析')}</span>
-        </div>
-        <div class="stat-grid-4 num">
+        <div style="font-family:var(--serif); font-size:15px; color:var(--ink-primary);">解析完成 · 雙通知縫合與母公司白話轉譯報告</div>
+        <div class="stat-grid">
           <div class="stat-cell">
             <div class="stat-num">${noiseCount}</div>
-            <div class="stat-lbl">剔除聊天廣告</div>
+            <div class="stat-lbl">剔除聊天與廣告</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-num" style="color:var(--emerald-need);">${newlyAddedRecords.length}</div>
-            <div class="stat-lbl">新增合併入帳</div>
+            <div class="stat-num">${mergedRecords.length}</div>
+            <div class="stat-lbl">雙通知合併入帳</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-num">${skippedOldCount}</div>
-            <div class="stat-lbl">略過已存舊帳</div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-num" style="color:var(--gold-champagne);">${newPendingCount}</div>
-            <div class="stat-lbl">新增待確認</div>
+            <div class="stat-num">${pendingAlerts.length}</div>
+            <div class="stat-lbl">無金額進待確認</div>
           </div>
         </div>
-        ${newlyAddedRecords.length > 0 ? newlyAddedRecords.map(r => `
-          <div class="num" style="padding:8px 0; border-top:1px dashed var(--line-hair); display:flex; justify-content:space-between; gap:8px;">
-            <span>${escapeHtml(r.merchant)} <span style="color:var(--ink-muted); font-size:11px;">· ${escapeHtml(r.meta)}</span></span>
-            <span style="font-family:var(--serif); color:var(--ink-primary); white-space:nowrap;">NT$ ${r.net.toLocaleString()}</span>
+        ${mergedRecords.map(r => `
+          <div style="padding:8px 0; border-top:1px dashed var(--line-hair); display:flex; justify-content:space-between;">
+            <span>${r.shop} <span style="color:var(--ink-muted); font-size:11px;">· ${r.cardInfo}</span></span>
+            <span style="font-family:var(--serif); color:var(--ink-primary);">NT$ ${r.amount}</span>
           </div>
-        `).join('') : `<div style="padding:8px 0; border-top:1px dashed var(--line-hair); font-size:12px; color:var(--ink-muted);">本次檔案內之舊交易皆已受指紋去重保護，未重複灌水總額。</div>`}
-        <div style="margin-top:12px; text-align:right;">
-          <button class="subtle-btn primary" style="margin-top:0;" onclick="jumpToHomeAfterParse()">前往總覽對帳單查看 ›</button>
-        </div>
+        `).join('')}
       `;
-
-      if (newlyAddedRecords.length > 0 || newPendingCount > 0) {
-        showToast(`已新增 ${newlyAddedRecords.length} 筆帳目（略過 ${skippedOldCount} 筆舊帳）並存入本機`);
-      } else {
-        showToast(`已濾除 ${noiseCount} 則雜訊 · ${skippedOldCount} 筆既有舊帳已自動去重略過`);
-      }
+      showToast(`已剔除 ${noiseCount} 則聊天／促銷雜訊，合併 ${mergedRecords.length} 筆真實帳目`);
     }
 
-    function jumpToHomeAfterParse() {
-      const homeBtn = document.querySelector('.nav-btn[data-tab="tab-home"]');
-      switchTab('tab-home', homeBtn);
-    }
-
-    /* ==========================================================================
-       7. VAULT CURATION (金吉器物匣)
-       ========================================================================== */
+    // --- VAULT (金吉器物匣) ---
     function switchVaultSlot(slot, btn) {
       state.vaultTab = slot;
       document.querySelectorAll('.slot-tab').forEach(b => b.classList.remove('active'));
@@ -2483,18 +1784,16 @@
     function togglePatina() {
       state.patina = !state.patina;
       document.getElementById('patinaSwitch').classList.toggle('on', state.patina);
-      saveVault();
       renderKinkichiSVG();
       showToast(state.patina ? '已開啟養釉金絲冰裂開片與唐草暗紋' : '已恢復溫潤素面瓷釉');
     }
 
     function renderVaultGrid() {
-      document.getElementById('patinaSwitch').classList.toggle('on', !!state.patina);
       const slot = state.vaultTab;
       const items = ARTIFACTS[slot];
       const grid = document.getElementById('vaultGrid');
       grid.innerHTML = items.map(item => {
-        const isUnlocked = state.unlockedSet.has(item.id) || (item.proOnly && state.isPro);
+        const isUnlocked = state.unlocked.has(item.id) || (item.proOnly && state.isPro);
         const isEquipped = state.equipped[slot] === item.id;
         return `
           <div class="artifact-cell ${isEquipped ? 'equipped' : ''} ${!isUnlocked ? 'locked' : ''}"
@@ -2519,7 +1818,6 @@
         return;
       }
       state.equipped[slot] = id;
-      saveVault();
       renderKinkichiSVG();
       renderVaultGrid();
       updatePersonaSeal();
@@ -2530,28 +1828,22 @@
     function simulateUnlock(e, slot, id) {
       e.stopPropagation();
       if (id === 'obsidian_pro') state.isPro = true;
-      syncProPill();
+      document.getElementById('proTopBtn').classList.toggle('active', state.isPro);
       const found = ARTIFACTS[slot].find(x => x.id === id);
       unlockArtifact(slot, id, `已模擬達成並佩掛 · ${found.name}`);
       renderVaultGrid();
     }
 
     function unlockArtifact(slot, id, msg) {
-      state.unlockedSet.add(id);
+      state.unlocked.add(id);
       state.equipped[slot] = id;
-      saveVault();
       renderKinkichiSVG();
       updatePersonaSeal();
       showToast(msg);
     }
 
-    /* ==========================================================================
-       8. WALLET, PICKER & TONIGHT REMINDER (.ics)
-       ========================================================================== */
+    // --- WALLET & PICKER ---
     function renderWallet() {
-      const memoEl = document.getElementById('paymentMemoStrip');
-      if (memoEl) memoEl.style.display = state.memoDismissed ? 'none' : 'flex';
-
       const box = document.getElementById('walletCardsContainer');
       box.innerHTML = state.walletCards.map(c => {
         const pct = Math.min(100, Math.round((c.used / c.cap) * 100));
@@ -2559,16 +1851,16 @@
           <div class="metal-card ${c.style}">
             <div class="card-top">
               <div>
-                <div class="card-bank">${escapeHtml(c.bank)}</div>
-                <div class="card-name">${escapeHtml(c.name)}</div>
+                <div class="card-bank">${c.bank}</div>
+                <div class="card-name">${c.name}</div>
               </div>
-              <span class="card-last4">•••• ${escapeHtml(c.last4)}</span>
+              <span class="card-last4">•••• ${c.last4}</span>
             </div>
             <div>
               <div class="cap-track"><div class="cap-fill" style="width:${pct}%"></div></div>
-              <div class="card-foot num" style="margin-top:6px;">
-                <span>${escapeHtml(c.tag)}</span>
-                <span>額度 ${pct}% ($${c.used.toLocaleString()}/$${c.cap.toLocaleString()})</span>
+              <div class="card-foot" style="margin-top:6px;">
+                <span>${c.tag}</span>
+                <span>加碼額度 ${pct}% ($${c.used.toLocaleString()}/$${c.cap.toLocaleString()})</span>
               </div>
             </div>
           </div>
@@ -2588,82 +1880,9 @@
         </div>
       `).join('');
 
-      const payChipsHTML = state.payMethods.map((pm, idx) => `
-        <button class="scene-chip ${pm.on ? 'active' : ''}" onclick="togglePayMethod(${idx})">${pm.on ? '✓ ' : ''}${escapeHtml(pm.name)}</button>
+      document.getElementById('payMethodsBox').innerHTML = state.payMethods.map((pm, idx) => `
+        <button class="scene-chip ${pm.on ? 'active' : ''}" onclick="togglePayMethod(${idx})">${pm.name}</button>
       `).join('');
-      document.getElementById('payMethodsBox').innerHTML = payChipsHTML;
-      const onboardChips = document.getElementById('onboardPayChips');
-      if (onboardChips) onboardChips.innerHTML = payChipsHTML;
-    }
-
-    function dismissPaymentMemo(e) {
-      if (e) e.stopPropagation();
-      state.memoDismissed = true;
-      saveVault();
-      renderWallet();
-    }
-
-    function addCustomCardFromMemo() {
-      const nameInp = document.getElementById('customCardNameInput');
-      const l4Inp = document.getElementById('customCardLast4Input');
-      const name = (nameInp.value || '').trim();
-      const l4 = (l4Inp.value || '').replace(/\D/g, '').slice(0, 4) || '0000';
-      if (!name) {
-        showToast('請輸入銀行與卡片名稱');
-        return;
-      }
-      adoptCardToWallet(name, l4);
-      nameInp.value = '';
-      l4Inp.value = '';
-    }
-
-    function completePaymentOnboarding() {
-      state.memoDismissed = true;
-      saveVault();
-      renderWallet();
-      closeSheet('onboardMethodsSheet');
-      showToast('已儲存妳的現有消費方式並更新 1 秒查卡');
-    }
-
-    function downloadTonightReminderICS() {
-      const now = new Date();
-      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 30, 0);
-      if (target.getTime() <= now.getTime()) {
-        target.setDate(target.getDate() + 1);
-      }
-      const end = new Date(target.getTime() + 20 * 60 * 1000);
-      const fmtICS = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-
-      const icsLines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Kinkichi Quiet Luxury//TW',
-        'BEGIN:VEVENT',
-        `UID:kinkichi-wallet-memo-${Date.now()}@kinkichi.local`,
-        `DTSTAMP:${fmtICS(now)}`,
-        `DTSTART:${fmtICS(target)}`,
-        `DTEND:${fmtICS(end)}`,
-        'SUMMARY:金吉招財帳 · 盤點現有主力卡與常用電支',
-        'DESCRIPTION:打開金吉招財帳「我的皮夾」，將手邊真正每天刷的 3~5 張主力信用卡與行動支付勾選存檔，並可匯入今日的金吉測試.txt。',
-        'BEGIN:VALARM',
-        'TRIGGER:-PT5M',
-        'ACTION:DISPLAY',
-        'DESCRIPTION:金吉招財帳 · 盤點現有消費方式提醒',
-        'END:VALARM',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = '金吉_今晚盤點消費方式提醒.ics';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('已下載今晚 20:30 行事曆提醒 (.ics)');
     }
 
     function pickVisualCard(idx) {
@@ -2680,20 +1899,18 @@
       state.walletCards.push({
         bank: 'PORTFOLIO · 新增配置',
         name: fullName,
-        last4: (last4 || '0000').replace('末碼 ', ''),
+        last4: last4.replace('末碼 ', ''),
         style: 'metal-pearl',
         used: 0,
         cap: 15000,
         tag: '已啟用通路防呆導航'
       });
-      saveVault();
       renderWallet();
-      showToast(`已將「${fullName}」納入皮夾並自動存檔`);
+      showToast(`已將「${fullName}」納入我的皮夾`);
     }
 
     function togglePayMethod(idx) {
       state.payMethods[idx].on = !state.payMethods[idx].on;
-      saveVault();
       renderWallet();
     }
 
@@ -2702,9 +1919,7 @@
       unlockArtifact('base', 'kyoto_velvet', '健檢完成：網購與超商路徑無重疊 · 已典藏「京都緋紅絲絨墊」');
     }
 
-    /* ==========================================================================
-       9. 1-SECOND CARD CHECK, PERSONA, PRO & SANDBOX
-       ========================================================================== */
+    // --- 1-SECOND CARD CHECK ---
     function renderQuickCheck(activeIdx = 0) {
       document.getElementById('sceneChips').innerHTML = SCENES.map((s, i) => `
         <button class="scene-chip ${i === activeIdx ? 'active' : ''}" onclick="renderQuickCheck(${i})">${s.name}</button>
@@ -2723,27 +1938,18 @@
       unlockArtifact('glaze', 'ru_celadon', '感謝共創卡規護城河 · 已為金吉典藏並換上「汝窯天青釉」');
     }
 
+    // --- PERSONA & PRO ---
     function updatePersonaSeal() {
       const sealObj = ARTIFACTS.seal.find(s => s.id === state.equipped.seal) || ARTIFACTS.seal[0];
       const el = document.getElementById('personaSealStamp');
       el.innerHTML = sealObj.text.replace('\n', '<br>');
       el.classList.toggle('gold', sealObj.id === 'seal_year');
-      const g = ARTIFACTS.glaze.find(x => x.id === state.equipped.glaze) || ARTIFACTS.glaze[0];
-      const c = ARTIFACTS.charm.find(x => x.id === state.equipped.charm) || ARTIFACTS.charm[0];
-      const b = ARTIFACTS.base.find(x => x.id === state.equipped.base) || ARTIFACTS.base[0];
-      const eqEl = document.getElementById('posterEquippedLine');
-      if (eqEl) eqEl.textContent = `佩掛 · ${g.name} × ${c.name} × ${b.name}`;
-      const posterStage = document.getElementById('posterKinkichiStage');
-      const mainStage = document.getElementById('kinkichiStage');
-      if (posterStage && mainStage && mainStage.innerHTML) {
-        posterStage.innerHTML = mainStage.innerHTML.replace('width="184" height="184"', 'width="124" height="124"');
-      }
     }
 
     function togglePersonaAmount() {
       state.showPersonaAmount = !state.showPersonaAmount;
       document.getElementById('personaAmountLine').textContent = state.showPersonaAmount
-        ? `本月實支 NT$ ${document.getElementById('heroNetTotal').textContent} · 已守護 +$${document.getElementById('guardedTotal').textContent}`
+        ? `本月實支 NT$ ${document.getElementById('heroNetTotal').textContent} · 已守護 +$642`
         : '本月總額已隱去 · 回饋守護率 Top 12%';
     }
 
@@ -2752,66 +1958,41 @@
       unlockArtifact('glaze', 'ru_celadon', '靜奢人格卡已複製 · 已為金吉典藏並換上「汝窯天青釉」');
     }
 
-    function syncProPill() {
-      const btn = document.getElementById('proTopBtn');
-      btn.classList.toggle('active', !!state.isPro);
-      btn.textContent = state.isPro ? '御守 Pro · 啟用中' : '御守 Pro';
-    }
-
     function activatePro(msg) {
       state.isPro = true;
-      state.unlockedSet.add('obsidian_pro');
-      state.unlockedSet.add('seal_year');
+      state.unlocked.add('obsidian_pro');
+      state.unlocked.add('seal_year');
       state.equipped.glaze = 'obsidian_pro';
-      syncProPill();
-      saveVault();
+      document.getElementById('proTopBtn').classList.add('active');
+      document.getElementById('proTopBtn').textContent = '御守 Pro · 啟用中';
       closeSheet('proSheet');
       renderKinkichiSVG();
       showToast(msg);
     }
 
-    function syncSandboxSwitches() {
-      const s1 = !!state.sandboxStates.ins1;
-      const s2 = !!state.sandboxStates.ins2;
-      document.getElementById('sw-ins-1').classList.toggle('on', s1);
-      document.getElementById('sw-ins-2').classList.toggle('on', s2);
-      const total = (s1 ? 120 : 0) + (s2 ? 65 : 0);
-      document.getElementById('sandboxGainLabel').textContent = `預估月增 +$${total}`;
+    // --- SANDBOX SWITCH ---
+    let sandboxTotal = 185;
+    function toggleSandboxSwitch(el, val) {
+      el.classList.toggle('on');
+      sandboxTotal += el.classList.contains('on') ? val : -val;
+      document.getElementById('sandboxGainLabel').textContent = `預估月增 +$${sandboxTotal}`;
     }
 
-    function toggleSandboxSwitch(key) {
-      state.sandboxStates[key] = !state.sandboxStates[key];
-      saveVault();
-      syncSandboxSwitches();
-    }
-
-    /* ==========================================================================
-       10. UI HELPERS & INITIALIZATION
-       ========================================================================== */
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
+    // --- UI HELPERS ---
     function switchTab(tabId, btn) {
       document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      btn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleOpen(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('open');
+      document.getElementById(id).classList.toggle('open');
     }
 
     function openSheet(id) {
       if (id === 'vaultSheet') renderVaultGrid();
-      if (id === 'walletSettingSheet') updateVaultStatusLabels();
       document.getElementById(id).classList.add('open');
     }
 
@@ -2832,24 +2013,266 @@
       toastTimer = setTimeout(() => t.classList.remove('show'), 2900);
     }
 
-    function syncAllUI() {
-      syncProPill();
-      syncSandboxSwitches();
-      renderKinkichiSVG();
-      renderLedger();
-      renderPending();
-      renderWallet();
-      renderQuickCheck(0);
-      updatePersonaSeal();
-      updateVaultStatusLabels();
-      if (state.lastImportedFile) {
-        document.getElementById('txtFileStatus').textContent = `上次讀取：${state.lastImportedFile} · 支援隨時增量匯入`;
-      }
+
+    // --- v7.5 BACKGROUND ENGINE (Surgical Upgrade on v7.2 Visual Skeleton) ---
+    const V75_STORAGE_KEY = 'kinkichi_v75_vault';
+    const V75_NOISE_WORDS = [
+      '電支雞', '累積零頭', '買基金', '交換禮物', '聖誕買禮物',
+      '快來搶', '數量有限', '今天開跑', '點數可以兌換', '放大活動', '穩定幣',
+      '外資賣超', '投信賣超', '自營商賣超', '整理包', '法律風險',
+      'EZ WAY', '申報相符', '拼多多', '集運', '包裹已準備清關',
+      '開戶送', '再折', '任務提醒', '月付最低', '分120期', '福袋'
+    ];
+
+    state.fingerprints = Array.isArray(state.fingerprints) ? state.fingerprints : [];
+
+    function saveV75Vault() {
+      try {
+        localStorage.setItem(V75_STORAGE_KEY, JSON.stringify({
+          isPro: state.isPro,
+          patina: state.patina,
+          vaultTab: state.vaultTab,
+          showPersonaAmount: state.showPersonaAmount,
+          equipped: state.equipped,
+          unlocked: Array.from(state.unlocked),
+          fingerprints: state.fingerprints,
+          pending: state.pending,
+          transactions: state.transactions,
+          walletCards: state.walletCards,
+          payMethods: state.payMethods
+        }));
+      } catch (e) {}
     }
 
-    // Boot
-    document.getElementById('rawInput').value = REAL_MIXED_SAMPLE;
-    syncAllUI();
+    function loadV75Vault() {
+      try {
+        const raw = localStorage.getItem(V75_STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (typeof d.isPro === 'boolean') state.isPro = d.isPro;
+        if (typeof d.patina === 'boolean') state.patina = d.patina;
+        if (d.vaultTab) state.vaultTab = d.vaultTab;
+        if (typeof d.showPersonaAmount === 'boolean') state.showPersonaAmount = d.showPersonaAmount;
+        if (d.equipped) state.equipped = Object.assign({}, state.equipped, d.equipped);
+        if (Array.isArray(d.unlocked)) state.unlocked = new Set(d.unlocked);
+        if (Array.isArray(d.fingerprints)) state.fingerprints = d.fingerprints;
+        if (Array.isArray(d.pending)) state.pending = d.pending;
+        if (Array.isArray(d.transactions)) state.transactions = d.transactions;
+        if (Array.isArray(d.walletCards)) state.walletCards = d.walletCards;
+        if (Array.isArray(d.payMethods)) state.payMethods = d.payMethods;
+      } catch (e) {}
+    }
+
+    function toMinutesV75(mmdd, hhmm) {
+      if (!mmdd || !hhmm) return null;
+      const [m, d] = mmdd.split('/').map(Number);
+      const [h, min] = hhmm.split(':').map(Number);
+      if ([m, d, h, min].some(isNaN)) return null;
+      return ((m * 31 + d) * 1440) + (h * 60 + min);
+    }
+
+    function mountTxtImportControl() {
+      const box = document.querySelector('#tab-parser .parser-box');
+      if (!box || document.getElementById('v75TxtFile')) return;
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;';
+      row.innerHTML = `
+        <button class="subtle-btn primary" style="margin-top:0;" onclick="document.getElementById('v75TxtFile').click()">匯入 .txt 通知檔</button>
+        <input id="v75TxtFile" type="file" accept=".txt,text/plain" style="display:none" onchange="onV75TxtFile(event)" />
+        <span style="font-size:11.5px;color:var(--ink-muted);">背景自動去重 ±2m · 全聯 pxpay 認列 · 過濾雜訊</span>
+      `;
+      box.insertBefore(row, box.firstChild);
+    }
+
+    function onV75TxtFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('rawInput').value = String(ev.target.result || '');
+        runSmartParserV75();
+      };
+      reader.readAsText(file, 'UTF-8');
+      e.target.value = '';
+    }
+
+    function runSmartParserV75() {
+      const raw = (document.getElementById('rawInput').value || '').trim();
+      if (!raw) return;
+
+      const blocks = raw.split(/\n\s*\n/);
+      let noiseCount = 0;
+      let dupCount = 0;
+      const confirmed = [];
+      const openpointClues = [];
+      const missingAlerts = [];
+
+      blocks.forEach(b => {
+        if (V75_NOISE_WORDS.some(w => b.includes(w))) {
+          noiseCount++;
+          return;
+        }
+
+        const ts = b.match(/Richart卡\(末四碼(\d{4})\)於(\d{1,2}\/\d{1,2})-(\d{1,2}:\d{2})刷卡消費約新臺幣([\d,]+)元/);
+        if (ts) {
+          confirmed.push({
+            bank: 'taishin',
+            card: `Richart 卡 ${ts[1]}`,
+            mmdd: ts[2],
+            hhmm: ts[3],
+            mins: toMinutesV75(ts[2], ts[3]),
+            amount: parseInt(ts[4].replace(/,/g, ''), 10),
+            merchant: '台新 Pay / 日常刷卡'
+          });
+          return;
+        }
+
+        const px = b.match(/全聯行動會員消費通知[\s\S]*?(?:20\d{2}\/)?(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})[\s\S]*?(?:消費金額|總計)\s*\$?\s*([\d,]+)\s*元/);
+        if (px) {
+          confirmed.push({
+            bank: 'px',
+            card: '全聯 / 全支付通道',
+            mmdd: px[1],
+            hhmm: px[2],
+            mins: toMinutesV75(px[1], px[2]),
+            amount: parseInt(px[3].replace(/,/g, ''), 10),
+            merchant: '全聯福利中心'
+          });
+          return;
+        }
+
+        const op = b.match(/20\d{2}\/(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})(?::\d{2})?\s*消費交易，總計\s*([\d,]+)\s*元/);
+        if (op && b.includes('發票日誌')) {
+          openpointClues.push({
+            mins: toMinutesV75(op[1], op[2]),
+            amount: parseInt(op[3].replace(/,/g, ''), 10)
+          });
+          return;
+        }
+
+        if (b.includes('您剛剛使用台新信用卡消費')) {
+          missingAlerts.push({ bank: 'taishin', title: '台新銀行 LINE 推播（缺金額）', suggest: 180 });
+          return;
+        }
+        if (b.includes('帳戶連結支付') && b.includes('消費通知')) {
+          missingAlerts.push({ bank: 'yuanta', title: '元大帳戶連結支付（缺金額）', suggest: 0 });
+          return;
+        }
+
+        const lp = b.match(/LINE Pay 付款\s*NT\$\s*([\d,]+)[\s\S]*?商店名稱:\s*([^\n]+)/);
+        if (lp) {
+          const amt = parseInt(lp[1].replace(/,/g, ''), 10);
+          let shop = lp[2].trim();
+          if (shop.includes('阜爾運通')) shop = '城市車旅停車';
+          else if (shop.includes('黑松')) shop = '販賣機飲品（黑松）';
+          confirmed.push({ bank: 'lp', card: 'LINE Pay', mmdd: '12/22', hhmm: '', mins: null, amount: amt, merchant: shop });
+          return;
+        }
+
+        noiseCount++;
+      });
+
+      const accepted = [];
+      confirmed.forEach(item => {
+        const clue = openpointClues.find(c =>
+          c.amount === item.amount && c.mins !== null && item.mins !== null && Math.abs(c.mins - item.mins) <= 2
+        );
+        let stitched = false;
+        if (clue) {
+          item.merchant = '7-ELEVEN 門市消費';
+          stitched = true;
+        }
+
+        const fp = `${item.bank}|${item.mmdd}|${item.hhmm}|${item.amount}`;
+        const isDup = accepted.some(a =>
+          a.bank === item.bank && a.amount === item.amount &&
+          ((a.mmdd === item.mmdd && a.hhmm === item.hhmm) ||
+           (a.mins !== null && item.mins !== null && Math.abs(a.mins - item.mins) <= 2))
+        ) || state.fingerprints.includes(fp) || state.transactions.some(t =>
+          t.gross === item.amount && t.meta.includes(`${item.mmdd} ${item.hhmm}`.trim())
+        );
+
+        if (isDup) {
+          dupCount++;
+          return;
+        }
+
+        accepted.push(item);
+        state.fingerprints.push(fp);
+        state.transactions.unshift({
+          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          merchant: item.merchant,
+          rawMerchant: item.card,
+          meta: `${item.mmdd} ${item.hhmm} · ${item.card}`.trim(),
+          gross: item.amount,
+          net: item.amount,
+          cueType: 'clean',
+          cueText: item.bank === 'px' ? '全聯通道已認列' : (stitched ? 'OPENPOINT 已縫合' : '已自動去重'),
+          detail: stitched ? '已由 ±2 分鐘 OPENPOINT 通知縫合 7-ELEVEN 店名。' : '由 v7.5 增量引擎自動合併與認列。'
+        });
+      });
+
+      const hasTaishinAmt = confirmed.some(x => x.bank === 'taishin');
+      missingAlerts.forEach(m => {
+        if (m.bank === 'taishin' && hasTaishinAmt) {
+          dupCount++;
+          return;
+        }
+        if (!state.pending.some(p => p.title === m.title)) {
+          state.pending.unshift({
+            id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            title: m.title,
+            desc: '缺金額通知 · 3 秒補齊後寫入對帳單',
+            suggestAmount: m.suggest || 100,
+            note: '點選確認入帳即可歸檔'
+          });
+        }
+      });
+
+      saveV75Vault();
+      renderLedger();
+      renderPending();
+
+      const resBox = document.getElementById('parseResultBox');
+      resBox.style.display = 'block';
+      resBox.innerHTML = `
+        <div style="font-family:var(--serif); font-size:15px; color:var(--ink-primary);">v7.5 增量解析完成</div>
+        <div class="stat-grid">
+          <div class="stat-cell"><div class="stat-num">${noiseCount + dupCount}</div><div class="stat-lbl">攔截雜訊與重複</div></div>
+          <div class="stat-cell"><div class="stat-num">${accepted.length}</div><div class="stat-lbl">新增合併入帳</div></div>
+          <div class="stat-cell"><div class="stat-num">${state.pending.length}</div><div class="stat-lbl">待確認筆數</div></div>
+        </div>
+      `;
+      showToast(`已新增 ${accepted.length} 筆，攔截 ${noiseCount + dupCount} 則雜訊/重複`);
+    }
+
+    // --- INIT ---
+    loadV75Vault();
+    mountTxtImportControl();
+    const parseBtn = document.querySelector('#tab-parser .subtle-btn.primary');
+    if (parseBtn) parseBtn.setAttribute('onclick', 'runSmartParserV75()');
+    if (document.getElementById('proTopBtn')) {
+      document.getElementById('proTopBtn').classList.toggle('active', !!state.isPro);
+      document.getElementById('proTopBtn').textContent = state.isPro ? '御守 Pro · 啟用中' : '御守 Pro';
+    }
+    if (document.getElementById('patinaSwitch')) {
+      document.getElementById('patinaSwitch').classList.toggle('on', !!state.patina);
+    }
+    resetSampleText();
+    renderKinkichiSVG();
+    renderLedger();
+    renderPending();
+    renderWallet();
+    renderQuickCheck(0);
+    updatePersonaSeal();
+    const _origResolve = resolvePending;
+    resolvePending = function(id, addToLedger) { _origResolve(id, addToLedger); saveV75Vault(); };
+    const _origSplit = applySplitBill;
+    applySplitBill = function(e, id) { _origSplit(e, id); saveV75Vault(); };
+    const _origUnlock = unlockArtifact;
+    unlockArtifact = function(slot, id, msg) { _origUnlock(slot, id, msg); saveV75Vault(); };
+    const _origPro = activatePro;
+    activatePro = function(msg) { _origPro(msg); saveV75Vault(); };
   </script>
 </body>
 </html>
