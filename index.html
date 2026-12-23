@@ -852,7 +852,7 @@
       </div>
       <div class="top-actions">
         <button class="text-trigger" onclick="openSheet('quickCheckSheet')">1 秒查卡</button>
-        <button id="proTopBtn" class="pro-pill" onclick="openSheet('proSheet')">御守 Pro</button>
+        <button id="proTopBtn" class="pro-pill" onclick="openSheet('proSheet')">御守</button>
       </div>
     </header>
 
@@ -1172,7 +1172,7 @@
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
         <div class="sheet-header">
-          <span class="sheet-title">御守 Pro · 私銀守護雙軌通行</span>
+          <span class="sheet-title">常態帳房與御守差異</span>
           <button class="sheet-close" onclick="closeSheet('proSheet')">收起</button>
         </div>
         <div style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:14px;">
@@ -1184,9 +1184,9 @@
           <button class="subtle-btn" style="margin-top:0;" onclick="activatePro('已透過好友邀請開通 30 天御守 Pro · 私銀黑曜石釉已上座')">模擬好友受邀開通 30 天</button>
         </div>
         <div class="paper-sheet" style="padding:14px 16px;">
-          <div style="font-family:var(--serif); font-size:15px;">軌跡 B · 直購訂閱支持純淨無廣告營運</div>
+          <div style="font-family:var(--serif); font-size:15px;">常態帳房（完整保留） vs. 御守典藏（進階雷達）</div>
           <div style="font-size:12px; color:var(--ink-muted); margin:4px 0 10px;">NT$ 60 / 月（一杯咖啡支持獨立維護台灣卡規字典）。</div>
-          <button class="subtle-btn primary" style="margin-top:0;" onclick="activatePro('御守 Pro 已啟用 · 已為金吉換上私銀黑曜石釉')">立即啟用御守 Pro</button>
+          <button class="subtle-btn primary" style="margin-top:0;" onclick="activatePro('御守 Pro 已啟用 · 已為金吉換上私銀黑曜石釉')">保留此配置並查看差異</button>
         </div>
       </div>
     </div>
@@ -2292,6 +2292,42 @@
     unlockArtifact = function(slot, id, msg) { _origUnlock(slot, id, msg); syncPersonaMiniKinkichi(); saveV75Vault(); };
     const _origPro = activatePro;
     activatePro = function(msg) { _origPro(msg); syncPersonaMiniKinkichi(); saveV75Vault(); };
+  
+    // --- v7.5 REWARD DELTA & CAP RADAR (Quiet Luxury) ---
+    function computeRewardOpportunityV75(tx) {
+      const gross = Number(tx.gross || tx.net || 0);
+      const isPXGuard = (tx.merchant || '').includes('全聯') && !(tx.meta || '').includes('全支付');
+      const bestReward = Math.round(gross * (isPXGuard ? 0.03 : 0.038));
+      const actualReward = Math.round(gross * (isPXGuard ? 0 : 0.023));
+      const extraGain = Math.max(0, bestReward - actualReward);
+      const cards = (typeof state !== 'undefined' && Array.isArray(state.walletCards) && state.walletCards.length) ? state.walletCards : [];
+      const primary = cards[0] || { name: 'Richart 卡', used: 8420, cap: 20000 };
+      const remainingCap = Math.max(0, (primary.cap || 20000) - (primary.used || 0));
+      return {
+        bestRoute: isPXGuard ? '全支付連結帳戶 / 避開直刷 0%' : 'Richart 卡 Pay 著刷 (TWQR 3.8%)',
+        extraGain,
+        remainingCap
+      };
+    }
+
+    function enrichLedgerWithOpportunityV75() {
+      if (typeof state === 'undefined' || !Array.isArray(state.transactions)) return;
+      document.querySelectorAll('#ledgerList .tx-item').forEach((el, idx) => {
+        const tx = state.transactions[idx];
+        const detail = el.querySelector('.tx-detail');
+        if (!tx || !detail || detail.querySelector('.v75-opp-line')) return;
+        const opp = computeRewardOpportunityV75(tx);
+        const div = document.createElement('div');
+        div.className = 'detail-line v75-opp-line';
+        div.innerHTML = `
+          <span>最佳路徑：${opp.bestRoute}</span>
+          <span style="color:var(--gold-champagne);">可多拿 +$${opp.extraGain} · 餘額 $${opp.remainingCap.toLocaleString()}</span>
+        `;
+        detail.insertBefore(div, detail.querySelector('.detail-note'));
+      });
+    }
+    
+    enrichLedgerWithOpportunityV75();
   </script>
 </body>
 </html>
