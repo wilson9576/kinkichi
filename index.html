@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>金吉招財帳 Kinkichi v7.5 — 極致收斂茶席定稿版</title>
+  <title>金吉招財帳 Kinkichi v7.5 — 茶席器物典藏與極簡靜奢定稿版</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1356,9 +1356,9 @@
     const SCENES = [
       {
         name: '全聯福利中心',
-        win: '全支付 / PXPay 會員通知通道',
-        rate: '依當期帳戶活動（避開直刷 0%）',
-        warn: '防呆警示：台新 Richart、兆豐 e秒刷、星展 eco 直刷全聯皆為 0% 排除地雷。'
+        win: '全支付（連結指定帳戶）或玉山 Unicard',
+        rate: '最高 3% ~ 4.5%',
+        warn: '防呆警示：台新 Richart、國泰 CUBE 一般方案直刷全聯皆為 0% 排除地雷，請勿直接刷實體卡。'
       },
       {
         name: '7-ELEVEN / 全家',
@@ -2014,9 +2014,10 @@
     }
 
 
-    // --- v7.5 BACKGROUND ENGINE (Surgical Upgrade on v7.2 Visual Skeleton) ---
-    const V75_STORAGE_KEY = 'kinkichi_v75_vault';
-    const V75_NOISE_WORDS = [
+    // --- v7.5 ENGINE (Surgical Upgrade on v7.2 Visual Base) ---
+    const STORAGE_KEY_V75 = 'kinkichi_v7_5_vault';
+    const STORAGE_KEY_V73_LEGACY = 'kinkichi_v7_3_vault';
+    const V75_NOISE_KEYWORDS = [
       '電支雞', '累積零頭', '買基金', '交換禮物', '聖誕買禮物',
       '快來搶', '數量有限', '今天開跑', '點數可以兌換', '放大活動', '穩定幣',
       '外資賣超', '投信賣超', '自營商賣超', '整理包', '法律風險',
@@ -2028,7 +2029,8 @@
 
     function saveV75Vault() {
       try {
-        localStorage.setItem(V75_STORAGE_KEY, JSON.stringify({
+        localStorage.setItem(STORAGE_KEY_V75, JSON.stringify({
+          version: '7.5',
           isPro: state.isPro,
           patina: state.patina,
           vaultTab: state.vaultTab,
@@ -2046,7 +2048,13 @@
 
     function loadV75Vault() {
       try {
-        const raw = localStorage.getItem(V75_STORAGE_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY_V75);
+        if (!raw) {
+          raw = localStorage.getItem(STORAGE_KEY_V73_LEGACY);
+          if (raw) {
+            try { localStorage.setItem(STORAGE_KEY_V75, raw); } catch (e) {}
+          }
+        }
         if (!raw) return;
         const d = JSON.parse(raw);
         if (typeof d.isPro === 'boolean') state.isPro = d.isPro;
@@ -2063,7 +2071,7 @@
       } catch (e) {}
     }
 
-    function toMinutesV75(mmdd, hhmm) {
+    function toMinV75(mmdd, hhmm) {
       if (!mmdd || !hhmm) return null;
       const [m, d] = mmdd.split('/').map(Number);
       const [h, min] = hhmm.split(':').map(Number);
@@ -2071,20 +2079,20 @@
       return ((m * 31 + d) * 1440) + (h * 60 + min);
     }
 
-    function mountTxtImportControl() {
+    function mountV75TxtButton() {
       const box = document.querySelector('#tab-parser .parser-box');
-      if (!box || document.getElementById('v75TxtFile')) return;
+      if (!box || document.getElementById('v75TxtInput')) return;
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;';
+      row.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;';
       row.innerHTML = `
-        <button class="subtle-btn primary" style="margin-top:0;" onclick="document.getElementById('v75TxtFile').click()">匯入 .txt 通知檔</button>
-        <input id="v75TxtFile" type="file" accept=".txt,text/plain" style="display:none" onchange="onV75TxtFile(event)" />
-        <span style="font-size:11.5px;color:var(--ink-muted);">背景自動去重 ±2m · 全聯 pxpay 認列 · 過濾雜訊</span>
+        <button class="subtle-btn primary" style="margin-top:0;" onclick="document.getElementById('v75TxtInput').click()">選取 .txt 檔案匯入</button>
+        <input id="v75TxtInput" type="file" accept=".txt,text/plain" style="display:none" onchange="onV75TxtSelected(event)" />
+        <span style="font-size:11.5px;color:var(--ink-muted);">±2m 去重 · 全聯 pxpay 認列 · 過濾雜訊</span>
       `;
       box.insertBefore(row, box.firstChild);
     }
 
-    function onV75TxtFile(e) {
+    function onV75TxtSelected(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -2096,6 +2104,20 @@
       e.target.value = '';
     }
 
+    function syncPersonaMiniKinkichi() {
+      const poster = document.querySelector('#personaSheet .persona-poster');
+      const mainSvg = document.querySelector('#kinkichiStage svg');
+      if (!poster || !mainSvg) return;
+      let mini = document.getElementById('personaMiniKinkichi');
+      if (!mini) {
+        mini = document.createElement('div');
+        mini.id = 'personaMiniKinkichi';
+        mini.style.cssText = 'width:118px;height:118px;margin:8px auto 4px;display:flex;align-items:center;justify-content:center;';
+        poster.insertBefore(mini, poster.children[1] || null);
+      }
+      mini.innerHTML = mainSvg.outerHTML.replace('width="184" height="184"', 'width="116" height="116"');
+    }
+
     function runSmartParserV75() {
       const raw = (document.getElementById('rawInput').value || '').trim();
       if (!raw) return;
@@ -2105,61 +2127,62 @@
       let dupCount = 0;
       const confirmed = [];
       const openpointClues = [];
-      const missingAlerts = [];
+      const missingItems = [];
 
       blocks.forEach(b => {
-        if (V75_NOISE_WORDS.some(w => b.includes(w))) {
+        const clean = b.replace(/[\u2068\u2069]/g, '');
+        if (V75_NOISE_KEYWORDS.some(k => clean.includes(k))) {
           noiseCount++;
           return;
         }
 
-        const ts = b.match(/Richart卡\(末四碼(\d{4})\)於(\d{1,2}\/\d{1,2})-(\d{1,2}:\d{2})刷卡消費約新臺幣([\d,]+)元/);
+        const ts = clean.match(/Richart卡\(末四碼(\d{4})\)於(\d{1,2}\/\d{1,2})-(\d{1,2}:\d{2})刷卡消費約新臺幣([\d,]+)元/);
         if (ts) {
           confirmed.push({
             bank: 'taishin',
             card: `Richart 卡 ${ts[1]}`,
             mmdd: ts[2],
             hhmm: ts[3],
-            mins: toMinutesV75(ts[2], ts[3]),
+            mins: toMinV75(ts[2], ts[3]),
             amount: parseInt(ts[4].replace(/,/g, ''), 10),
             merchant: '台新 Pay / 日常刷卡'
           });
           return;
         }
 
-        const px = b.match(/全聯行動會員消費通知[\s\S]*?(?:20\d{2}\/)?(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})[\s\S]*?(?:消費金額|總計)\s*\$?\s*([\d,]+)\s*元/);
+        const px = clean.match(/全聯行動會員消費通知[\s\S]*?(?:20\d{2}\/)?(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})[\s\S]*?(?:消費金額|總計)\s*\$?\s*([\d,]+)\s*元/);
         if (px) {
           confirmed.push({
             bank: 'px',
             card: '全聯 / 全支付通道',
             mmdd: px[1],
             hhmm: px[2],
-            mins: toMinutesV75(px[1], px[2]),
+            mins: toMinV75(px[1], px[2]),
             amount: parseInt(px[3].replace(/,/g, ''), 10),
             merchant: '全聯福利中心'
           });
           return;
         }
 
-        const op = b.match(/20\d{2}\/(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})(?::\d{2})?\s*消費交易，總計\s*([\d,]+)\s*元/);
-        if (op && b.includes('發票日誌')) {
+        const op = clean.match(/20\d{2}\/(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})(?::\d{2})?\s*消費交易，總計\s*([\d,]+)\s*元/);
+        if (op && clean.includes('發票日誌')) {
           openpointClues.push({
-            mins: toMinutesV75(op[1], op[2]),
+            mins: toMinV75(op[1], op[2]),
             amount: parseInt(op[3].replace(/,/g, ''), 10)
           });
           return;
         }
 
-        if (b.includes('您剛剛使用台新信用卡消費')) {
-          missingAlerts.push({ bank: 'taishin', title: '台新銀行 LINE 推播（缺金額）', suggest: 180 });
+        if (clean.includes('您剛剛使用台新信用卡消費')) {
+          missingItems.push({ bank: 'taishin', title: '台新銀行 LINE 推播（缺金額）', suggest: 180 });
           return;
         }
-        if (b.includes('帳戶連結支付') && b.includes('消費通知')) {
-          missingAlerts.push({ bank: 'yuanta', title: '元大帳戶連結支付（缺金額）', suggest: 0 });
+        if (clean.includes('帳戶連結支付') && clean.includes('消費通知')) {
+          missingItems.push({ bank: 'yuanta', title: '元大帳戶連結支付（缺金額）', suggest: 0 });
           return;
         }
 
-        const lp = b.match(/LINE Pay 付款\s*NT\$\s*([\d,]+)[\s\S]*?商店名稱:\s*([^\n]+)/);
+        const lp = clean.match(/LINE Pay 付款\s*NT\$\s*([\d,]+)[\s\S]*?商店名稱:\s*([^\n]+)/);
         if (lp) {
           const amt = parseInt(lp[1].replace(/,/g, ''), 10);
           let shop = lp[2].trim();
@@ -2192,10 +2215,7 @@
           t.gross === item.amount && t.meta.includes(`${item.mmdd} ${item.hhmm}`.trim())
         );
 
-        if (isDup) {
-          dupCount++;
-          return;
-        }
+        if (isDup) { dupCount++; return; }
 
         accepted.push(item);
         state.fingerprints.push(fp);
@@ -2213,11 +2233,8 @@
       });
 
       const hasTaishinAmt = confirmed.some(x => x.bank === 'taishin');
-      missingAlerts.forEach(m => {
-        if (m.bank === 'taishin' && hasTaishinAmt) {
-          dupCount++;
-          return;
-        }
+      missingItems.forEach(m => {
+        if (m.bank === 'taishin' && hasTaishinAmt) { dupCount++; return; }
         if (!state.pending.some(p => p.title === m.title)) {
           state.pending.unshift({
             id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
@@ -2248,7 +2265,7 @@
 
     // --- INIT ---
     loadV75Vault();
-    mountTxtImportControl();
+    mountV75TxtButton();
     const parseBtn = document.querySelector('#tab-parser .subtle-btn.primary');
     if (parseBtn) parseBtn.setAttribute('onclick', 'runSmartParserV75()');
     if (document.getElementById('proTopBtn')) {
@@ -2265,14 +2282,16 @@
     renderWallet();
     renderQuickCheck(0);
     updatePersonaSeal();
+    syncPersonaMiniKinkichi();
+
     const _origResolve = resolvePending;
     resolvePending = function(id, addToLedger) { _origResolve(id, addToLedger); saveV75Vault(); };
     const _origSplit = applySplitBill;
     applySplitBill = function(e, id) { _origSplit(e, id); saveV75Vault(); };
     const _origUnlock = unlockArtifact;
-    unlockArtifact = function(slot, id, msg) { _origUnlock(slot, id, msg); saveV75Vault(); };
+    unlockArtifact = function(slot, id, msg) { _origUnlock(slot, id, msg); syncPersonaMiniKinkichi(); saveV75Vault(); };
     const _origPro = activatePro;
-    activatePro = function(msg) { _origPro(msg); saveV75Vault(); };
+    activatePro = function(msg) { _origPro(msg); syncPersonaMiniKinkichi(); saveV75Vault(); };
   </script>
 </body>
 </html>
