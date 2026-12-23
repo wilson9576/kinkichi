@@ -187,7 +187,6 @@
     .insight-row.open .insight-drawer { display: block; }
     .landmine-box { background: rgba(181, 105, 66, 0.07); border-left: 2px solid var(--amber-want); padding: 9px 12px; margin: 8px 0 12px; color: var(--ink-primary); font-size: 12px; }
 
-    /* Quiet Folded Note for Secondary Remarks */
     .quiet-note-fold {
       background: transparent;
       border: 1px solid var(--line-hair);
@@ -267,7 +266,6 @@
     .artifact-prov { font-size: 11px; color: var(--ink-muted); margin-top: 4px; line-height: 1.45; }
     .sim-unlock-link { margin-top: 6px; font-size: 10.5px; color: var(--gold-champagne); background: none; border: none; padding: 0; text-align: left; cursor: pointer; }
 
-    /* Showcase Share Poster with Sculpted Kinkichi Centerpiece */
     .persona-poster {
       background: linear-gradient(180deg, #FDFBF7 0%, #F4EFE4 100%);
       border: 1px solid var(--line-strong);
@@ -435,7 +433,6 @@
         </div>
       </div>
 
-      <!-- Quiet Folded Note: No loud Stage 1/2/30% marketing labels -->
       <details class="quiet-note-fold">
         <summary>
           <span>掌櫃拾遺 · 全聯空刷避坑與結餘備忘</span>
@@ -485,7 +482,6 @@
       </button>
     </nav>
 
-    <!-- Vault Sheet -->
     <div id="vaultSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'vaultSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -510,7 +506,6 @@
       </div>
     </div>
 
-    <!-- Inbox Sheet -->
     <div id="inboxSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'inboxSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -532,7 +527,6 @@
       </div>
     </div>
 
-    <!-- Quick Check Sheet -->
     <div id="quickCheckSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'quickCheckSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -549,7 +543,6 @@
       </div>
     </div>
 
-    <!-- Card Picker Sheet -->
     <div id="cardPickerSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'cardPickerSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -561,7 +554,6 @@
       </div>
     </div>
 
-    <!-- Wallet Settings Sheet -->
     <div id="walletSettingSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'walletSettingSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -590,7 +582,6 @@
       </div>
     </div>
 
-    <!-- Persona Showcase Share Sheet -->
     <div id="personaSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'personaSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -621,7 +612,6 @@
       </div>
     </div>
 
-    <!-- Weekly Sheet -->
     <div id="weeklySheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'weeklySheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -640,7 +630,6 @@
       </div>
     </div>
 
-    <!-- Pro Sheet -->
     <div id="proSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'proSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -662,7 +651,6 @@
       </div>
     </div>
 
-    <!-- Shortcut Guide Sheet -->
     <div id="shortcutGuideSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'shortcutGuideSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -678,7 +666,6 @@
       </div>
     </div>
 
-    <!-- Manual Sheet -->
     <div id="manualSheet" class="sheet-backdrop" onclick="closeSheetOnBg(event, 'manualSheet')">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -834,7 +821,6 @@
       { bank: '只記得銀行', name: '通用防呆卡（免填卡名與末四碼）', nick: '零門檻留白：先以銀行基礎規則防呆', swatch: 'linear-gradient(135deg,#2F4F4F,#1E3333)', last4: '選填' }
     ];
 
-    // Sculpted Japanese Ceramic Maneki-Neko (A): plump cheeks, soft curves, zero facial crackle scars
     function buildKinkichiSVG(sizePx) {
       const g = state.equipped.glaze;
       const c = state.equipped.charm;
@@ -871,7 +857,6 @@
         `;
       }
 
-      // Patina crackle strictly on torso & lower skirt (never across cheeks/eyes)
       const crackleSVG = state.patina ? `
         <g stroke="#C8A560" stroke-width="0.7" opacity="0.58" fill="none">
           <path d="M63 132 L72 140 L67 153 M72 140 L82 144" />
@@ -946,36 +931,28 @@
             </linearGradient>
           </defs>
           ${baseSVG}
-          <!-- Plump gourd-shaped ceramic silhouette -->
           <path d="M56 124 C50 148 56 168 78 170 L122 170 C144 168 150 148 144 124 C140 108 128 99 100 99 C72 99 60 108 56 124 Z"
                 fill="url(#porcelainBody_${sizePx})" stroke="${pal.stroke}" stroke-width="1.15" />
-          <!-- Rounded plush ears -->
           <path d="M62 72 L58 38 C58 33 65 32 71 38 L85 52 C95 49 105 49 115 52 L129 38 C135 32 142 33 142 38 L138 72 Z"
                 fill="url(#porcelainBody_${sizePx})" stroke="${pal.stroke}" stroke-width="1.15" />
           <path d="M66 59 L64 42 L78 52 Z" fill="${pal.earIn}" opacity="0.82"/>
           <path d="M134 59 L136 42 L122 52 Z" fill="${pal.earIn}" opacity="0.82"/>
-          <!-- Full chubby cheeks -->
           <ellipse cx="100" cy="78" rx="44" ry="33" fill="url(#porcelainBody_${sizePx})" stroke="${pal.stroke}" stroke-width="1.15" />
-          <!-- Soft glaze sheen -->
           <ellipse cx="80" cy="61" rx="13" ry="6" transform="rotate(-18 80 61)" fill="#FFFFFF" opacity="0.52"/>
           ${crackleSVG}
-          <!-- Serene curved eyes & soft rosy cheek blush -->
           <ellipse cx="75" cy="84" rx="6.5" ry="3.2" fill="${pal.earIn}" opacity="0.45"/>
           <ellipse cx="125" cy="84" rx="6.5" ry="3.2" fill="${pal.earIn}" opacity="0.45"/>
           <path d="M75 76 Q83 70 91 76" stroke="${pal.eye}" stroke-width="1.8" stroke-linecap="round" fill="none"/>
           <path d="M109 76 Q117 70 125 76" stroke="${pal.eye}" stroke-width="1.8" stroke-linecap="round" fill="none"/>
           <path d="M97 83 L103 83 L100 86.5 Z" fill="${pal.collar}"/>
           <path d="M94 89 Q100 93.5 106 89" stroke="${pal.eye}" stroke-width="1.25" stroke-linecap="round" fill="none" opacity="0.75"/>
-          <!-- Collar -->
           <path d="M65 106 Q100 119 135 106" stroke="${pal.collar}" stroke-width="4.6" stroke-linecap="round" fill="none"/>
-          <!-- Plump raised beckoning paw -->
           <g class="paw-group paw-anim">
             <path d="M60 116 C44 109 42 82 54 74 C63 68 73 77 71 94 L69 112"
                   fill="url(#porcelainBody_${sizePx})" stroke="${pal.stroke}" stroke-width="1.15"/>
             <ellipse cx="56" cy="82" rx="4.5" ry="5.5" fill="${pal.earIn}" opacity="0.45"/>
             ${scrollSVG}
           </g>
-          <!-- Resting paw & stubby feet -->
           <path d="M136 118 C146 128 142 150 129 154 C121 156 118 148 122 138"
                 fill="url(#porcelainBody_${sizePx})" stroke="${pal.stroke}" stroke-width="1.15"/>
           <ellipse cx="81" cy="168" rx="13" ry="5.5" fill="url(#porcelainBody_${sizePx})" stroke="${pal.stroke}" stroke-width="1.1"/>
