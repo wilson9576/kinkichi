@@ -2676,8 +2676,9 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
         const defaults = getInitialDemoState();
         try {
           const saved = localStorage.getItem(STORAGE_KEY);
-          this.state = saved ? Object.assign({}, defaults, JSON.parse(saved)) : defaults;
-          if (!saved) {
+          const parsedSaved = saved ? JSON.parse(saved) : null;
+          this.state = parsedSaved ? Object.assign({}, defaults, parsedSaved) : defaults;
+          if (!parsedSaved || !parsedSaved.equipped) {
             const legacyRaw = localStorage.getItem('kinkichi_v7_5_vault') || localStorage.getItem('kinkichi_v7_3_vault');
             if (legacyRaw) {
               const leg = JSON.parse(legacyRaw);
@@ -3703,8 +3704,7 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
 
         const sealList = KinkichiRules.ARTIFACTS.seal;
         const sealObj = sealList.find(s => s.id === (this.state.equipped && this.state.equipped.seal)) || sealList[0];
-        const sealHtml = this.escapeHtml(sealObj.text).replace('
-', '<br/>');
+        const sealHtml = this.escapeHtml(sealObj.text).replace(/\n/g, '<br/>');
         const isGoldSeal = sealObj.id === 'seal_year';
         const amountLine = this.state.showPersonaAmount
           ? `本月實支 NT$ ${sum.totalSpend.toLocaleString()} · 已入帳回饋 +$${sum.totalReward.toLocaleString()}`
@@ -4042,7 +4042,9 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
           try {
             const parsed = JSON.parse(String(e.target.result || ''));
             if (parsed && Array.isArray(parsed.transactions) && Array.isArray(parsed.wallet)) {
-              this.state = parsed;
+              const defState = getInitialDemoState();
+              this.state = Object.assign({}, defState, parsed);
+              this.state.equipped = Object.assign({}, defState.equipped, parsed.equipped || {});
               this.save();
               this.closeDrawer();
               this.renderAll();
