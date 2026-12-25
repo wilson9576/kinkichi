@@ -1,0 +1,12 @@
+Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
+
+專有原創軟體版權聲明（Proprietary License）
+
+本專案「金吉 KINKICHI」包含之所有原始碼、視覺介面設計（GUI）、器物插畫、文案系統（含「日常／品味」帳務結構、「1 秒查卡」導航文案等）、台灣母公司特店轉譯字典及雙通知去重縫合邏輯，均屬「金吉 KINKICHI」原創開發之專有資產，受中華民國著作權法與國際著作權公約保護。
+
+本專案並非開放原始碼軟體（Not Open Source）。未經著作權人事前書面授權，嚴禁任何人進行以下行為：
+1. 複製、重製、擷取或鏡像本專案之全部或部分程式碼與介面設計。
+2. 修改、改作、逆向工程或衍生開發近似之應用程式或網頁服務。
+3. 公開散布、轉載、出售、出租或用於任何商業與營利目的。
+
+All source code, graphical user interface (GUI) designs, illustrations, copywriting, merchant translation dictionaries, and dual-notification reconciliation algorithms in this repository are the exclusive proprietary property of 金吉 KINKICHI. Unauthorized copying, modification, distribution, reverse engineering, or commercial use, via any medium, is strictly prohibited without prior written permission.
