@@ -6,7 +6,7 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
 未經「金吉 KINKICHI」事前書面授權，嚴禁任何形式之複製、重製、修改、逆向工程、公開散布或商業使用。
 ================================================================================
 
-【幕後工程架構與跨平台交接憲法 · KINKICHI ARCHITECTURE CONSTITUTION v7.6.1】
+【幕後工程架構與跨平台交接憲法 · KINKICHI ARCHITECTURE CONSTITUTION v7.6.2】
 （註：本區塊僅供開發維護與跨平台 AI 協作交接讀取，嚴禁渲染於前端使用者介面）
 
 1. 產品定位與核心受眾：
@@ -1691,7 +1691,7 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
        LAYER 1: KinkichiRules — 獨立卡規字典、通路路由與台灣母公司特店轉譯表
        ========================================================================= */
     const KinkichiRules = {
-      VERSION: '7.6.1',
+      VERSION: '7.6.2',
 
       /* 金吉器物匣 · 四槽位茶席典藏圖錄（完整還原釉色、信物、台座與朱印） */
       ARTIFACTS: {
@@ -1972,6 +1972,8 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
         { pattern: /全家便利|FAMILY\s*MART/i, name: '全家 FamilyMart', category: '超商採買', lifeType: 'daily', isConvenience: true },
         { pattern: /萊爾富|HI-LIFE/i, name: '萊爾富 Hi-Life', category: '超商採買', lifeType: 'daily', isConvenience: true },
         { pattern: /全聯實業|全聯福利|PX\s*PAY/i, name: '全聯福利中心', category: '日常採買', lifeType: 'daily', isPxMart: true },
+        { pattern: /台灣中油|中油條碼|中油/i, name: '台灣中油', category: '交通生活', lifeType: 'daily', isGas: true },
+        { pattern: /阜爾運通|城市車旅/i, name: '城市車旅停車', category: '交通生活', lifeType: 'daily' },
         { pattern: /悠旅生活|STARBUCKS|星巴克/i, name: '星巴克 Starbucks', category: '餐飲外送', lifeType: 'taste' },
         { pattern: /台灣屈臣氏|WATSONS|屈臣氏/i, name: '屈臣氏 Watsons', category: '日常採買', lifeType: 'daily' },
         { pattern: /統一生活|COSMED|康是美/i, name: '康是美 Cosmed', category: '日常採買', lifeType: 'daily' },
@@ -2187,35 +2189,78 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
     };
 
     /* =========================================================================
-       LAYER 2: KinkichiEngine — 通知雜訊攔截、防假特店與智慧雙通知縫合引擎
+       LAYER 2: KinkichiEngine v7.6.2 — 嚴格 --- 切段、廣告公告攔截、跨段縫合與指紋去重引擎
        ========================================================================= */
     const KinkichiEngine = {
-      /* 信用卡名與支付外殼黑名單：嚴禁被單邊通知誤判為特店名稱 */
-      FAKE_MERCHANT_PATTERNS: /^(Richart\s*卡?|台新\s*Pay|台新銀行|太陽卡|玫瑰卡|玫瑰Giving|國泰世華|CUBE\s*卡?|兆豐銀行|e秒刷\s*鈦金卡?|玉山銀行|U\s*Bear|Unicard|星展\s*Card\+?|星展銀行|永豐銀行|DAWAY|LINE\s*錢包|LINE\s*Pay|Apple\s*Pay|全支付|街口支付|刷卡通知|消費通知)(\s*\d{4})?$/i,
+      /* 信用卡名、銀行名、支付外殼與欄位標籤黑名單：嚴禁誤判為特店名稱 */
+      FAKE_MERCHANT_PATTERNS: /^(?:Richart(?:\s*Life)?(?:\s*卡)?|台新\s*Pay|台新銀行(?:\s*LINE)?|台新行動銀行|太陽卡|玫瑰卡|玫瑰Giving|國泰世華(?:\s*LINE)?|CUBE\s*卡?|兆豐銀行(?:\s*LINE)?|e秒刷\s*鈦金卡?|玉山銀行(?:\s*LINE)?|玉山\s*Wallet|U\s*Bear\s*卡?|Unicard|星展\s*Card\+?|星展銀行|永豐銀行|永豐行動銀行|大戶\s*DAWHO|DAWAY\s*卡?|SPORT\s*卡?|中國信託(?:\s*LINE)?|台北富邦|富邦\s*J\s*卡?|聯邦銀行|吉鶴卡|將來銀行|元大銀行|第一銀行|第e行動|滙豐銀行|Live\+?\s*卡?|LINE|LINE\s*錢包(?:\s*LINE)?|LINE\s*Pay|LINE\s*Bank|Apple\s*Pay|錢包|Wallet|全支付|街口支付|全盈\+?PAY|iPASS\s*MONEY|一卡通|icash\s*Pay|Easy\s*Wallet|台灣行動支付|中油\s*Pay|Hami\s*Pay|萬家福|行動郵局|信用卡消費通知|刷卡通知|消費通知|交易通知|付款通知|付款完成|授權通知|金額|卡別|數量|商家|特店|商店|通知|標題|交易)(?:\s*\d{4})?$/i,
 
+      /* 行銷促銷、系統升級公告、防詐提醒、驗證碼與其他記帳回音黑名單 */
       NOISE_PATTERNS: [
-        /最長可分\s*\d+\s*期/,
-        /月付最低/,
-        /分期優惠|信貸|預借現金|中獎通知|立即登錄|限時優惠|廣告|好友推薦/,
-        /驗證碼|OTP|動態密碼|登入通知/i
+        /最長可分\s*\d+\s*期|月付最低|首期利率/,
+        /系統升級|系統維護|暫停全?功能服務|暫停服務|例行維護|服務公告|尚祈見諒/,
+        /防詐提醒|慎防假冒|詐騙簡訊|請勿點擊連結|反詐騙/,
+        /就送\s*\$?\s*[\d,]+|街口幣|晚一步就搶光|無痛領|滿額再折|任務提醒|快來搶|數量有限|今天開跑|點數可以兌換|放大活動/,
+        /立即訂餐|享優惠|\d+\s*折起|揪朋朋|福袋|抽獎|中獎通知|立即登錄|限時優惠|廣告|好友推薦|信貸|預借現金/,
+        /驗證碼|OTP|動態密碼|登入通知/i,
+        /外資賣超|投信賣超|股市震盪|公司債|穩定幣|買基金|電支雞|EZ\s*WAY|申報相符|包裹已準備清關/,
+        /已記下\s*-\d+|要記這筆嗎|收到通知，但讀不到金額|睡前\s*30\s*秒|這週的存摺小結/
       ],
+
+      cleanMerchantStr(str) {
+        if (!str) return '';
+        let s = String(str).trim();
+        s = s.replace(/^(?:商店名稱|特店名稱|店家名稱|門市名稱|交易商店|消費商店|消費特店|商店|特店|店家|商家|名稱)\s*[:：]\s*/, '').trim();
+        /* 消除舊版捷徑同一行重複印出兩次之店名，例如 "7-ELEVEN 富山門市 7-ELEVEN 富山門市" */
+        const parts = s.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2 && parts.length % 2 === 0) {
+          const half = parts.length / 2;
+          const firstHalf = parts.slice(0, half).join(' ');
+          const secondHalf = parts.slice(half).join(' ');
+          if (firstHalf === secondHalf) s = firstHalf;
+        }
+        return s.trim();
+      },
 
       isFakeMerchant(str) {
         if (!str) return true;
-        const cleaned = str.replace(/[【】\[\]()（）]/g, '').trim();
+        const strippedPrefix = this.cleanMerchantStr(str);
+        const cleaned = strippedPrefix.replace(/[【】\[\]()（）「」『』]/g, '').trim();
         if (cleaned.length <= 1) return true;
+        /* 拒絕純數字或金額符號 */
+        if (/^[\d,.\s$+-]+$/.test(cleaned)) return true;
+        /* 拒絕年份日期與時間字串（杜絕 2027/01/01 或 12/28-13:10 被當成店名） */
+        if (/^\d{4}[\/年.-]\d{1,2}(?:[\/月.-]\d{1,2})?/.test(cleaned)) return true;
+        if (/^\d{1,2}[\/月.-]\d{1,2}(?:[\s日\-—]+\d{1,2}:\d{2})?/.test(cleaned)) return true;
+        if (/^(?:凌晨|清晨|早上|上午|中午|下午|傍晚|晚上|深夜)\s*\d{1,2}:\d{2}/.test(cleaned)) return true;
+        /* 拒絕銀行通知長句片段（杜絕 "12/28-16:38刷卡消費約新臺幣39元" 被當成店名） */
+        if (/刷卡消費|消費約?新臺幣|實際消費資訊|帳單為準|請洽客服|查看詳細內容|申請分期|付款完成|您剛剛使用|為提供更優質/.test(cleaned)) return true;
         if (this.FAKE_MERCHANT_PATTERNS.test(cleaned)) return true;
-        if (/^(Richart|CUBE|U\s*Bear|e秒刷)/i.test(cleaned) && /\d{4}$/.test(cleaned)) return true;
+        if (/^(?:Richart|CUBE|U\s*Bear|e秒刷|DAWAY|Unicard)/i.test(cleaned) && /\d{4}$/.test(cleaned)) return true;
         return false;
       },
 
       translateMerchant(rawName) {
-        if (!rawName || this.isFakeMerchant(rawName)) return null;
-        const trimmed = rawName.trim();
+        const trimmed = this.cleanMerchantStr(rawName);
+        if (!trimmed || this.isFakeMerchant(trimmed)) return null;
+
         for (const rule of KinkichiRules.MERCHANT_MAP) {
           if (rule.pattern.test(trimmed)) {
+            let displayName = rule.name;
+            /* 保留超商門市分店名稱（如 7-ELEVEN 富山門市）與中油站名 */
+            if (rule.isConvenience) {
+              const branchMatch = trimmed.match(/((?:7-ELEVEN|7-11|全家|萊爾富)\s*\S+(?:門市|店))/i);
+              if (branchMatch) {
+                displayName = branchMatch[1].replace(/^7-11/i, '7-ELEVEN').replace(/^7-eleven/i, '7-ELEVEN');
+              }
+            } else if (rule.isGas) {
+              const stationMatch = trimmed.match(/_([^_]+站)/);
+              if (stationMatch) {
+                displayName = '台灣中油（' + stationMatch[1] + '）';
+              }
+            }
             return {
-              displayName: rule.name,
+              displayName,
               rawMerchant: trimmed,
               category: rule.category,
               lifeType: rule.lifeType,
@@ -2225,15 +2270,179 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
             };
           }
         }
+
+        /* 在地餐飲／交通關鍵字智慧歸類（如：螺掌櫃、佳禾亭） */
+        let category = '日常一般';
+        if (/餐|飯|麵|鍋|食|亭|櫃|坊|屋|茶|飲|咖啡|小吃|便當|燒肉|壽司|拉麵|居酒屋|甜點|烘焙/.test(trimmed)) {
+          category = '餐飲外送';
+        } else if (/車|油|停|高鐵|台鐵|捷運|客運/.test(trimmed)) {
+          category = '交通生活';
+        }
+
         return {
           displayName: trimmed,
           rawMerchant: trimmed,
-          category: '日常一般',
+          category,
           lifeType: 'daily',
           isConvenience: false,
           isPxMart: false,
           isSub: false
         };
+      },
+
+      parsePeriodHour(period, hhStr) {
+        let h = parseInt(hhStr, 10);
+        const p = String(period || '').trim().toUpperCase();
+        if (p === '下午' || p === '傍晚' || p === '晚上' || p === 'PM') {
+          if (h < 12) h += 12;
+        } else if (p === '中午') {
+          if (h < 11) h += 12;
+        } else if (p === '凌晨' || p === '上午' || p === '清晨' || p === '早上' || p === 'AM') {
+          if (h === 12) h = 0;
+        } else if (p === '深夜') {
+          if (h === 12) h = 0;
+          else if (h >= 10 && h < 12) h += 12;
+        }
+        return h;
+      },
+
+      extractTimestamp(block) {
+        if (!block) return null;
+        /* 1. 優先採用銀行推播內文之精確刷卡時間，例如：於12/28-13:10刷卡消費 */
+        const bodyMatch = block.match(/於\s*(?:20\d{2}[\/年-])?(\d{1,2})[\/月-](\d{1,2})[\s日\-—]+(\d{1,2}):(\d{2})/);
+        if (bodyMatch) {
+          const mo = parseInt(bodyMatch[1], 10);
+          const da = parseInt(bodyMatch[2], 10);
+          const hh = parseInt(bodyMatch[3], 10);
+          const mi = parseInt(bodyMatch[4], 10);
+          return {
+            dateStr: String(mo).padStart(2, '0') + '/' + String(da).padStart(2, '0') + ' ' + String(hh).padStart(2, '0') + ':' + String(mi).padStart(2, '0'),
+            totalMinutes: ((mo * 31 + da) * 1440) + (hh * 60 + mi)
+          };
+        }
+        /* 2. 次取捷徑標頭時間（支援中文 清晨/上午/中午/下午/晚上 12 小時制） */
+        const hdrMatch = block.match(/(?:20\d{2}[\/年-])?(\d{1,2})[\/月-](\d{1,2})日?\s*(凌晨|清晨|早上|上午|中午|下午|傍晚|晚上|深夜|AM|PM)?\s*(\d{1,2}):(\d{2})/i);
+        if (hdrMatch) {
+          const mo = parseInt(hdrMatch[1], 10);
+          const da = parseInt(hdrMatch[2], 10);
+          const hh = this.parsePeriodHour(hdrMatch[3], hdrMatch[4]);
+          const mi = parseInt(hdrMatch[5], 10);
+          return {
+            dateStr: String(mo).padStart(2, '0') + '/' + String(da).padStart(2, '0') + ' ' + String(hh).padStart(2, '0') + ':' + String(mi).padStart(2, '0'),
+            totalMinutes: ((mo * 31 + da) * 1440) + (hh * 60 + mi)
+          };
+        }
+        return null;
+      },
+
+      dateStrToMinutes(dateStr) {
+        if (!dateStr) return null;
+        const m = String(dateStr).match(/^(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})/);
+        if (!m) return null;
+        const mo = parseInt(m[1], 10);
+        const da = parseInt(m[2], 10);
+        const hh = parseInt(m[3], 10);
+        const mi = parseInt(m[4], 10);
+        return ((mo * 31 + da) * 1440) + (hh * 60 + mi)
+      },
+
+      /* 嚴格支援 --- 分隔線、時間標頭切分與無分隔線段落相容 */
+      splitRawBlocks(rawText) {
+        const norm = String(rawText || '')
+          .replace(/\r\n/g, '\n')
+          .replace(/\r/g, '\n')
+          .replace(/[\u2066-\u2069\u200e\u200f\ufeff]/g, '')
+          .replace(/[\u2009\u202f\u00a0]/g, ' ');
+
+        const hasDash = /^\s*-{3,}\s*$/m.test(norm);
+        const primaryChunks = hasDash ? norm.split(/^\s*-{3,}\s*$/m) : norm.split(/\n\s*\n+/);
+        const tsHeaderRx = /^20\d{2}[\/年-]\d{1,2}[\/月-]\d{1,2}日?\s*(?:凌晨|清晨|早上|上午|中午|下午|傍晚|晚上|深夜|AM|PM)?\s*\d{1,2}:\d{2}/i;
+
+        const finalBlocks = [];
+        for (const rawChunk of primaryChunks) {
+          const chunk = rawChunk.trim();
+          if (!chunk) continue;
+
+          /* 若單一區塊內夾帶多筆以 202x/MM/DD 時間開頭的紀錄（例如早期漏加 ---），逐段拆開 */
+          const lines = chunk.split('\n');
+          const subChunks = [];
+          let buf = [];
+          for (const ln of lines) {
+            if (tsHeaderRx.test(ln.trim()) && buf.some(x => x.trim() !== '')) {
+              subChunks.push(buf.join('\n').trim());
+              buf = [ln];
+            } else {
+              buf.push(ln);
+            }
+          }
+          if (buf.some(x => x.trim() !== '')) {
+            subChunks.push(buf.join('\n').trim());
+          }
+
+          for (const sc of subChunks) {
+            if (!tsHeaderRx.test(sc) && /\n\s*\n+/.test(sc)) {
+              const paras = sc.split(/\n\s*\n+/).map(p => p.trim()).filter(Boolean);
+              finalBlocks.push(...paras);
+            } else {
+              finalBlocks.push(sc);
+            }
+          }
+        }
+        return finalBlocks;
+      },
+
+      detectBankAndCard(text, state) {
+        const last4Match = text.match(/(?:末四碼|卡號末碼|末碼|\*{2,4}|•{2,4})[\s:：]*(\d{4})/);
+        const last4 = last4Match ? last4Match[1] : '';
+        const wallet = (state && Array.isArray(state.wallet)) ? state.wallet : [];
+
+        const findWalletLast4 = (cardId, fallback4) => {
+          const found = wallet.find(w => w.id === cardId);
+          return last4 || (found && found.last4) || fallback4;
+        };
+
+        if (/Richart|台新|太陽卡|玫瑰卡/i.test(text)) {
+          return { cardLabel: 'Richart 卡 ' + findWalletLast4('taishin_richart', '8400'), bankKey: 'taishin' };
+        }
+        if (/e秒刷|兆豐/i.test(text)) {
+          return { cardLabel: 'e秒刷鈦金卡 ' + findWalletLast4('mega_esecond', '5512'), bankKey: 'mega' };
+        }
+        if (/Unicard/i.test(text)) {
+          return { cardLabel: '玉山 Unicard ' + findWalletLast4('esun_unicard', '7721'), bankKey: 'esun' };
+        }
+        if (/U\s*Bear|玉山/i.test(text)) {
+          return { cardLabel: '玉山 U Bear ' + findWalletLast4('esun_ubear', '3109'), bankKey: 'esun' };
+        }
+        if (/CUBE|國泰/i.test(text)) {
+          return { cardLabel: 'CUBE 卡 ' + findWalletLast4('cathay_cube', '6628'), bankKey: 'cathay' };
+        }
+        if (/DAWAY|大戶|DAWHO|SPORT\s*卡|永豐/i.test(text)) {
+          return { cardLabel: '永豐 DAWAY ' + findWalletLast4('sinopac_daway', '1988'), bankKey: 'sinopac' };
+        }
+        if (/吉鶴|聯邦/i.test(text)) {
+          return { cardLabel: '聯邦 吉鶴卡 ' + findWalletLast4('ubot_jiho', '3306'), bankKey: 'ubot' };
+        }
+        if (/富邦|J\s*卡/i.test(text)) {
+          return { cardLabel: '富邦 J 卡 ' + findWalletLast4('fubon_j', '4510'), bankKey: 'fubon' };
+        }
+        if (/滙豐|Live\+/i.test(text)) {
+          return { cardLabel: '滙豐 Live+ ' + findWalletLast4('hsbc_liveplus', '8120'), bankKey: 'hsbc' };
+        }
+        if (/星展|DBS/i.test(text)) {
+          return { cardLabel: '星展卡 ' + findWalletLast4('dbs_eco', '2099'), bankKey: 'dbs' };
+        }
+        if (/中信|中國信託/i.test(text)) {
+          return { cardLabel: '中信卡 ' + findWalletLast4('ctbc_linepay', '5011'), bankKey: 'ctbc' };
+        }
+        if (last4) {
+          const byLast4 = wallet.find(w => w.last4 === last4);
+          if (byLast4) {
+            const meta = KinkichiRules.CARD_CATALOG.find(c => c.id === byLast4.id);
+            return { cardLabel: (meta ? meta.name : '信用卡') + ' ' + last4, bankKey: 'matched' };
+          }
+          return { cardLabel: '信用卡 ' + last4, bankKey: 'other' };
+        }
+        return { cardLabel: '', bankKey: '' };
       },
 
       evaluateRoute(tx, state) {
@@ -2259,15 +2468,16 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
         const net = Number(tx.netAmount || tx.amount || 0);
         const cardLower = (tx.cardLabel || '').toLowerCase();
         const payLower = (tx.payChannel || '').toLowerCase();
-        const isCvs = /7-ELEVEN|全家|萊爾富|OK超商|超商/.test(tx.merchant + ' ' + tx.category);
+        const isCvs = /7-ELEVEN|全家|萊爾富|OK超商|超商/i.test(tx.merchant + ' ' + tx.category);
 
-        if (isCvs && payLower.includes('line pay') && cardLower.includes('richart')) {
+        if (isCvs && cardLower.includes('richart') && (payLower.includes('line pay') || payLower.includes('apple pay'))) {
+          const usedPayName = payLower.includes('apple pay') ? 'Apple Pay' : 'LINE Pay';
           return {
             reward: 0,
             statusTag: '0% 排除預警',
             isWarn: true,
-            pathSummary: '踩中超商排除 · 實拿 +$0（改掃台新 Pay 可拿 +$' + Math.round(net * 0.038) + '）',
-            callout: '7-ELEVEN／全家請開「台新 Pay」享 3.8%；此卡於超商刷 LINE Pay 屬 0% 不回饋。'
+            pathSummary: '踩中超商排除 · 實拿 +$0（改掃台新 Pay 可拿 +$' + Math.max(1, Math.round(net * 0.038)) + '）',
+            callout: '7-ELEVEN／全家請開「台新 Pay」享 3.8%；此卡於超商刷 ' + usedPayName + ' 屬 0% 不回饋。'
           };
         }
 
@@ -2295,138 +2505,305 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
         };
       },
 
-      /* 解析原始貼上或匯入之多段通知文字 */
-      parseRawBlocks(rawText) {
-        const blocks = rawText
-          .replace(/\r\n/g, '\n')
-          .split(/\n\s*\n+/)
-          .map(b => b.trim())
-          .filter(Boolean);
-
-        const parsedEvents = [];
+      /* 解析原始貼上或匯入之多段通知文字（v7.6.2 雙向時間窗縫合與消音） */
+      parseRawBlocks(rawText, state) {
+        const blocks = this.splitRawBlocks(rawText);
+        const pricedEvents = [];
+        const merchantClues = [];
+        const noAmountAlerts = [];
         let droppedNoise = 0;
 
-        for (const block of blocks) {
-          if (this.NOISE_PATTERNS.some(rx => rx.test(block))) {
+        for (const rawBlock of blocks) {
+          /* 1. 逐行拆解捷徑模板欄位（僅限同行水平空白，徹底免疫空白 Apple Pay: / 金額： 誤判） */
+          let apMerchant = '';
+          let apAmount = 0;
+          let apCard = '';
+          const cleanedLines = [];
+
+          for (const rawLine of rawBlock.split('\n')) {
+            const line = rawLine.trim();
+            if (!line) continue;
+
+            const mAp = line.match(/^Apple\s*Pay[ \t]*[:：][ \t]*(.*)$/i);
+            if (mAp) {
+              const val = this.cleanMerchantStr(mAp[1]);
+              if (val && !this.isFakeMerchant(val)) apMerchant = val;
+              continue;
+            }
+            const mAmt = line.match(/^金額[ \t]*[:：][ \t]*(.*)$/);
+            if (mAmt) {
+              const val = mAmt[1].trim();
+              const numM = val.match(/(?:NT\$|TWD|\$|新臺幣|台幣)?[ \t]*([\d,]+(?:\.\d+)?)/i);
+              if (numM) {
+                const parsed = Math.round(parseFloat(numM[1].replace(/,/g, '')));
+                if (parsed > 0) apAmount = parsed;
+              }
+              continue;
+            }
+            const mCard = line.match(/^卡別[ \t]*[:：][ \t]*(.*)$/);
+            if (mCard) {
+              const val = mCard[1].trim();
+              if (val) apCard = val;
+              continue;
+            }
+            cleanedLines.push(line);
+          }
+
+          const cleanBlock = cleanedLines.join('\n').trim();
+
+          /* 忽略舊版無分隔線切出的單行 App 名稱殘片（如單獨一行 Richart Life） */
+          if (!cleanBlock.includes('\n') && !apMerchant && !apAmount && this.FAKE_MERCHANT_PATTERNS.test(cleanBlock)) {
+            continue;
+          }
+
+          /* 2. 靜默攔截行銷促銷、系統升級公告、防詐提醒與雜訊 */
+          if (this.NOISE_PATTERNS.some(rx => rx.test(cleanBlock))) {
             droppedNoise++;
             continue;
           }
 
-          const amtMatch = block.match(/(?:NT\$|TWD|\$|金額[:：\s]*|付款\s*NT\$\s*|消費\s*NT\$\s*)([\d,]{1,9})(?:\.\d+)?/i)
-                        || block.match(/([\d,]{2,7})\s*元/);
-          if (!amtMatch) {
-            droppedNoise++;
+          const ts = this.extractTimestamp(rawBlock);
+
+          /* 3. 偵測無金額之銀行刷卡提醒（例如台新 LINE「您剛剛使用台新信用卡消費...」） */
+          if (/您剛剛使用.*(?:信用卡|簽帳卡)?消費|帳戶連結支付.*消費通知/.test(cleanBlock) && !/\d+\s*元|NT\$\s*\d/i.test(cleanBlock)) {
+            const det = this.detectBankAndCard(cleanBlock, state);
+            noAmountAlerts.push({
+              bankKey: det.bankKey || 'taishin',
+              cardLabel: det.cardLabel || 'Richart 卡 8400',
+              ts,
+              title: (det.bankKey === 'taishin' ? '台新銀行 LINE 刷卡通知' : '銀行刷卡通知') + '（未附金額）'
+            });
             continue;
           }
 
-          const amount = parseInt(amtMatch[1].replace(/,/g, ''), 10);
-          if (!amount || amount <= 0) {
-            droppedNoise++;
-            continue;
+          /* 4. 精準擷取消費金額（優先匹配實際刷卡／付款句型，避開折價與贈點數字） */
+          let amount = apAmount;
+          if (amount <= 0) {
+            const amtRegexes = [
+              /刷卡消費約?新臺幣\s*([\d,]+)(?:\.\d+)?\s*元/,
+              /(?:LINE\s*Pay\s*)?(?:付款|消費|扣款|授權|交易|結帳|實付|總計|金額)[^0-9\n]{0,10}(?:NT\$|TWD|新臺幣|台幣|\$)\s*([\d,]+)(?:\.\d+)?/i,
+              /(?:NT\$|TWD|新臺幣)\s*([\d,]+)(?:\.\d+)?/i,
+              /(?:消費|付款|扣款|刷卡|總計|金額)[:：\s]*([\d,]+)(?:\.\d+)?\s*元/,
+              /(?:^|[^送折領賺省滿A-Za-z0-9])\$([\d,]+)(?:\.\d+)?/
+            ];
+            for (const rx of amtRegexes) {
+              const m = cleanBlock.match(rx);
+              if (m) {
+                const val = Math.round(parseFloat(m[1].replace(/,/g, '')));
+                if (val > 0) {
+                  amount = val;
+                  break;
+                }
+              }
+            }
           }
 
-          /* 擷取卡別與末四碼 */
-          let cardLabel = '';
-          const last4Match = block.match(/(?:末四碼|卡號末碼|末碼|\*{2,4}|•{2,4})[\s:：]*(\d{4})/);
-          const last4 = last4Match ? last4Match[1] : '';
-
-          if (/Richart|台新/i.test(block)) cardLabel = 'Richart 卡 ' + (last4 || '8400');
-          else if (/e秒刷|兆豐/i.test(block)) cardLabel = 'e秒刷鈦金卡 ' + (last4 || '5512');
-          else if (/U\s*Bear|玉山/i.test(block)) cardLabel = '玉山 U Bear ' + (last4 || '3109');
-          else if (/CUBE|國泰/i.test(block)) cardLabel = 'CUBE 卡 ' + (last4 || '6628');
-          else if (/星展|DBS/i.test(block)) cardLabel = '星展卡 ' + (last4 || '2099');
-          else if (last4) cardLabel = '信用卡 ' + last4;
-
-          /* 擷取支付外殼 */
+          /* 5. 擷取卡別與實際支付通路（僅在確實有 Apple Pay 欄位值或錢包推播時才標記 Apple Pay） */
+          const cardDet = this.detectBankAndCard((apCard + '\n' + cleanBlock).trim(), state);
           let payChannel = '';
-          if (/台新\s*Pay|TWQR/i.test(block)) payChannel = '台新 Pay';
-          else if (/LINE\s*Pay|LINE\s*錢包/i.test(block)) payChannel = 'LINE Pay';
-          else if (/Apple\s*Pay/i.test(block)) payChannel = 'Apple Pay';
-          else if (/全支付/i.test(block)) payChannel = '全支付';
-          else if (/街口/i.test(block)) payChannel = '街口支付';
+          if (apMerchant || apAmount > 0 || apCard) {
+            payChannel = 'Apple Pay';
+          } else if (/台新\s*Pay|TWQR/i.test(cleanBlock)) {
+            payChannel = '台新 Pay';
+          } else if (/LINE\s*Pay|LINE\s*錢包/i.test(cleanBlock)) {
+            payChannel = 'LINE Pay';
+          } else if (/Apple\s*Pay/i.test(cleanBlock) || (/錢包/.test(cleanBlock) && !/LINE\s*錢包/i.test(cleanBlock))) {
+            payChannel = 'Apple Pay';
+          } else if (/全支付|全聯行動會員/i.test(cleanBlock)) {
+            payChannel = '全支付';
+          } else if (/街口/i.test(cleanBlock)) {
+            payChannel = '街口支付';
+          }
 
-          const isPointNotice = /OPEN\s*POINT|累點通知|點數通知/i.test(block);
+          const isPointNotice = /OPEN\s*POINT|累點通知|點數通知|發票日誌/i.test(cleanBlock);
 
-          /* 擷取特店名稱（嚴格過濾卡名與支付名，杜絕 Richart 卡 8400 被當成店名） */
-          let candidateMerchant = '';
-          const merchRegexes = [
-            /(?:特店|商店|店家|門市|於|在)[:：\s]*([^\n，,。()（）]{2,22})/,
-            /Apple\s*Pay\s*[^\n]*?[・·\-]\s*([^\n]{2,20})/i
-          ];
-          for (const rx of merchRegexes) {
-            const m = block.match(rx);
-            if (m && !this.isFakeMerchant(m[1])) {
-              candidateMerchant = m[1].trim();
-              break;
+          /* 6. 擷取特店名稱（強制要求冒號分隔，移除裸字「於／在」誤抓日期與金額句之漏洞） */
+          let candidateMerchant = apMerchant;
+          if (!candidateMerchant) {
+            const mLbl = cleanBlock.match(/(?:商店名稱|特店名稱|店家名稱|門市名稱|交易商店|消費商店|消費特店|商店|特店|店家|商家)[ \t]*[:：][ \t]*([^\n，,。]{2,32})/);
+            if (mLbl) {
+              const cleaned = this.cleanMerchantStr(mLbl[1]);
+              if (!this.isFakeMerchant(cleaned)) candidateMerchant = cleaned;
+            }
+          }
+
+          if (!candidateMerchant) {
+            const mQuote = cleanBlock.match(/於[「『【]([^」』】]{2,28})[」』】]/);
+            if (mQuote) {
+              const cleaned = this.cleanMerchantStr(mQuote[1]);
+              if (!this.isFakeMerchant(cleaned)) candidateMerchant = cleaned;
+            }
+          }
+
+          if (!candidateMerchant) {
+            for (const ln of cleanedLines) {
+              if (/^(?:20\d{2}[\/年-])?\d{1,2}[\/月-]\d{1,2}/.test(ln)) continue;
+              if (/NT\$|\$\d|\d+\s*元|刷卡消費|付款完成|實際消費資訊|信用卡消費通知|您剛剛使用/i.test(ln)) continue;
+              if (/\s+LINE$/i.test(ln) && !/7-ELEVEN|全家/i.test(ln)) continue;
+              const cleaned = this.cleanMerchantStr(ln);
+              if (!this.isFakeMerchant(cleaned)) {
+                candidateMerchant = cleaned;
+                break;
+              }
             }
           }
 
           if (!candidateMerchant) {
             for (const rule of KinkichiRules.MERCHANT_MAP) {
-              if (rule.pattern.test(block)) {
+              if (rule.pattern.test(cleanBlock)) {
                 candidateMerchant = rule.name;
                 break;
               }
             }
           }
 
-          if (!candidateMerchant) {
-            const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
-            for (const line of lines) {
-              if (/NT\$|\d+\s*元|時間|日期|授權|消費|付款/.test(line)) continue;
-              if (!this.isFakeMerchant(line)) {
-                candidateMerchant = line;
-                break;
-              }
-            }
+          /* 攔截 LINE 親友純聊天訊息（如 Ernest 聊天或報價對話） */
+          const isPersonalLineChat = (
+            /\bLINE$/m.test(cleanBlock) &&
+            !cardDet.cardLabel &&
+            !payChannel &&
+            !/【.*通知】|刷卡|授權|扣款|入帳|付款完成/.test(cleanBlock)
+          );
+          if (isPersonalLineChat) {
+            droppedNoise++;
+            continue;
           }
 
           const translated = this.translateMerchant(candidateMerchant);
 
-          parsedEvents.push({
+          /* 無金額但具明確店名與時間之感應紀錄（如 Apple Pay 感應當下未帶金額），保留供 ±3 分鐘跨段縫合 */
+          if (amount <= 0) {
+            if (translated && ts) {
+              merchantClues.push({
+                translated,
+                payChannel: payChannel || 'Apple Pay',
+                cardLabel: cardDet.cardLabel,
+                ts
+              });
+            } else {
+              droppedNoise++;
+            }
+            continue;
+          }
+
+          pricedEvents.push({
             amount,
-            cardLabel,
+            cardLabel: cardDet.cardLabel,
+            bankKey: cardDet.bankKey,
             payChannel,
             isPointNotice,
             translated,
-            rawBlock: block
+            ts
           });
         }
 
-        /* 同批次雙通知自動縫合（同金額之銀行單邊通知 + 電支／通路通知） */
-        const merged = [];
+        /* Step A: 同批次雙通知縫合（加入 15 分鐘時間窗保護，杜絕跨日同額消費誤合併） */
+        const withinWindow = (ts1, ts2, maxMins) => {
+          if (!ts1 || !ts2) return true;
+          return Math.abs(ts1.totalMinutes - ts2.totalMinutes) <= maxMins;
+        };
+
+        const mergedEvents = [];
         const usedIdx = new Set();
 
-        for (let i = 0; i < parsedEvents.length; i++) {
+        for (let i = 0; i < pricedEvents.length; i++) {
           if (usedIdx.has(i)) continue;
-          const cur = { ...parsedEvents[i] };
+          const cur = { ...pricedEvents[i] };
           let stitched = false;
 
-          for (let j = i + 1; j < parsedEvents.length; j++) {
+          for (let j = i + 1; j < pricedEvents.length; j++) {
             if (usedIdx.has(j)) continue;
-            const other = parsedEvents[j];
-            if (other.amount === cur.amount) {
-              cur.cardLabel = cur.cardLabel || other.cardLabel;
-              cur.payChannel = cur.payChannel || other.payChannel;
-              cur.translated = cur.translated || other.translated;
+            const other = pricedEvents[j];
+            if (other.amount !== cur.amount) continue;
+            if (!withinWindow(cur.ts, other.ts, 15)) continue;
+
+            const sameMerch = (
+              (cur.translated && other.translated && cur.translated.displayName === other.translated.displayName) ||
+              (!cur.translated && !other.translated)
+            );
+            const sameCard = cur.cardLabel === other.cardLabel;
+            const samePay = cur.payChannel === other.payChannel;
+
+            if (sameMerch && sameCard && samePay) {
+              if (!cur.ts && other.ts) cur.ts = other.ts;
               usedIdx.add(j);
-              stitched = true;
+              continue;
             }
+
+            cur.cardLabel = cur.cardLabel || other.cardLabel;
+            cur.bankKey = cur.bankKey || other.bankKey;
+            cur.payChannel = cur.payChannel || other.payChannel;
+            cur.translated = cur.translated || other.translated;
+            if (!cur.ts && other.ts) cur.ts = other.ts;
+            usedIdx.add(j);
+            stitched = true;
           }
 
-          const now = new Date();
-          const mm = String(now.getMonth() + 1).padStart(2, '0');
-          const dd = String(now.getDate()).padStart(2, '0');
-          const hh = String(now.getHours()).padStart(2, '0');
-          const mi = String(now.getMinutes()).padStart(2, '0');
+          cur.stitched = stitched;
+          mergedEvents.push(cur);
+        }
 
+        /* Step B: ±3 分鐘跨段店名線索縫合（將無金額 Apple Pay 感應店名自動合體至同時間單邊銀行刷卡通知） */
+        const usedClues = new Set();
+        for (const ev of mergedEvents) {
+          if (ev.translated || !ev.ts) continue;
+          for (let ci = 0; ci < merchantClues.length; ci++) {
+            if (usedClues.has(ci)) continue;
+            const clue = merchantClues[ci];
+            if (Math.abs(ev.ts.totalMinutes - clue.ts.totalMinutes) <= 3) {
+              ev.translated = clue.translated;
+              ev.payChannel = ev.payChannel || clue.payChannel;
+              ev.cardLabel = ev.cardLabel || clue.cardLabel;
+              ev.stitched = true;
+              usedClues.add(ci);
+              break;
+            }
+          }
+        }
+
+        /* Step C: 前後 8 分鐘無金額重複推播自動消音（同時比對本批與既有帳本） */
+        const existingTxs = (state && Array.isArray(state.transactions)) ? state.transactions : [];
+        const survivingNoAmount = [];
+        for (const na of noAmountAlerts) {
+          let silenced = false;
+          if (na.ts) {
+            silenced = mergedEvents.some(ev =>
+              ev.ts &&
+              Math.abs(na.ts.totalMinutes - ev.ts.totalMinutes) <= 8 &&
+              (!na.bankKey || !ev.bankKey || na.bankKey === ev.bankKey)
+            );
+            if (!silenced) {
+              silenced = existingTxs.some(tx => {
+                const txMins = this.dateStrToMinutes(tx.dateStr);
+                return txMins !== null && Math.abs(na.ts.totalMinutes - txMins) <= 8;
+              });
+            }
+          }
+          if (silenced) {
+            droppedNoise++;
+          } else {
+            const fpKey = 'noamt|' + (na.bankKey || 'bank') + '|' + (na.ts ? na.ts.dateStr : 'notime');
+            survivingNoAmount.push({ ...na, fpKey });
+          }
+        }
+
+        /* Step D: 組裝標準帳目物件並產生唯一指紋 fpKey */
+        const now = new Date();
+        const fallbackDateStr = String(now.getMonth() + 1).padStart(2, '0') + '/' + String(now.getDate()).padStart(2, '0') + ' ' +
+          String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+        const items = mergedEvents.map((cur, idx) => {
+          const dateStr = cur.ts ? cur.ts.dateStr : fallbackDateStr;
           const hasRealMerchant = !!cur.translated;
           const fallbackTitle = cur.payChannel ? (cur.payChannel + ' 消費') : '一般刷卡消費';
+          const merchant = hasRealMerchant ? cur.translated.displayName : fallbackTitle;
+          const fpKey = 'tx|' + dateStr + '|' + cur.amount + '|' + (cur.cardLabel || '');
 
-          merged.push({
-            id: 'tx_' + Date.now() + '_' + i,
-            dateStr: mm + '/' + dd + ' ' + hh + ':' + mi,
-            merchant: hasRealMerchant ? cur.translated.displayName : fallbackTitle,
+          return {
+            id: 'tx_' + Date.now() + '_' + idx,
+            fpKey,
+            dateStr,
+            merchant,
             rawMerchant: hasRealMerchant ? cur.translated.rawMerchant : (cur.payChannel || '單邊授權通知（未附特店）'),
             needsMerchant: !hasRealMerchant,
             category: hasRealMerchant ? cur.translated.category : '日常一般',
@@ -2436,22 +2813,65 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
             netAmount: cur.amount,
             cardLabel: cur.cardLabel || 'Richart 卡 8400',
             payChannel: cur.payChannel || '',
-            mergeStatus: stitched ? '雙通知已合併' : '已去重入帳',
-            isPointOnlyCandidate: cur.isPointNotice && !stitched && !cur.cardLabel
-          });
-        }
+            mergeStatus: cur.stitched ? '雙通知已合併' : '已去重入帳',
+            isPointOnlyCandidate: cur.isPointNotice && !cur.stitched && !cur.cardLabel
+          };
+        });
 
-        return { items: merged, droppedNoise };
+        return { items, noAmountPending: survivingNoAmount, droppedNoise };
+      },
+
+      /* 檢查是否已存在於正式對帳單中（支援同日 ±5 分鐘同額去重與舊單邊紀錄店名升級） */
+      findExistingDuplicateOrUpgrade(incomingItem, transactions) {
+        const inMins = this.dateStrToMinutes(incomingItem.dateStr);
+        const inDay = String(incomingItem.dateStr || '').split(' ')[0];
+
+        for (const tx of transactions) {
+          if (tx.txType === 'income' || tx.isManualCash) continue;
+          if (Number(tx.amount) !== Number(incomingItem.amount)) continue;
+
+          if (incomingItem.fpKey && tx.fpKey && incomingItem.fpKey === tx.fpKey) {
+            return { type: (!incomingItem.needsMerchant && tx.needsMerchant) ? 'upgrade' : 'duplicate', tx };
+          }
+
+          const txMins = this.dateStrToMinutes(tx.dateStr);
+          const txDay = String(tx.dateStr || '').split(' ')[0];
+
+          /* 時間精準吻合（±5 分鐘內） */
+          if (inMins !== null && txMins !== null && Math.abs(inMins - txMins) <= 5) {
+            if (!incomingItem.needsMerchant && tx.needsMerchant) {
+              return { type: 'upgrade', tx };
+            }
+            return { type: 'duplicate', tx };
+          }
+
+          /* 同日同額且同特店（例如修復前以匯入時間 17:20 入帳的 7-ELEVEN $45，自動校正為真實刷卡時間） */
+          if (inDay && txDay === inDay && !tx.fpKey) {
+            const sameShop = (!incomingItem.needsMerchant && !tx.needsMerchant &&
+              (tx.merchant === incomingItem.merchant ||
+               (/7-ELEVEN/i.test(tx.merchant) && /7-ELEVEN/i.test(incomingItem.merchant))));
+            if (sameShop) {
+              return { type: 'upgrade_time', tx };
+            }
+          }
+        }
+        return null;
       },
 
       /* 在已確認帳本中尋找可併入之同額單邊帳目 */
       findMatchingLedgerTx(pendingItem, transactions) {
-        return transactions.find(t =>
-          t.txType !== 'income' &&
-          !t.isManualCash &&
-          Number(t.amount) === Number(pendingItem.amount) &&
-          (t.needsMerchant || /日常刷卡|消費$/.test(t.merchant))
-        ) || null;
+        if (!pendingItem || !pendingItem.amount || Number(pendingItem.amount) <= 0) return null;
+        const pMins = this.dateStrToMinutes(pendingItem.dateStr);
+        return transactions.find(t => {
+          if (t.txType === 'income' || t.isManualCash) return false;
+          if (Number(t.amount) !== Number(pendingItem.amount)) return false;
+          if (!(t.needsMerchant || /日常刷卡|消費$/.test(t.merchant))) return false;
+          const tMins = this.dateStrToMinutes(t.dateStr);
+          if (pMins !== null && tMins !== null) {
+            return Math.abs(pMins - tMins) <= 60;
+          }
+          return true;
+        }) || null;
       }
     };
 
@@ -2462,7 +2882,8 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
 
     function getInitialDemoState() {
       return {
-        version: '7.6.1',
+        version: '7.6.2',
+        processedFingerprints: [],
         isPro: false,
         patina: false,
         vaultTab: 'glaze',
@@ -2700,6 +3121,27 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
         }
         if (this.state.unlockedCeladon && !this.state.unlocked.includes('ru_celadon')) {
           this.state.unlocked.push('ru_celadon');
+        }
+        if (!Array.isArray(this.state.processedFingerprints)) {
+          this.state.processedFingerprints = [];
+        }
+        /* v7.6.2 一次性淨化：自動清除舊版未切分 --- 所殘留之異常店名列，並還原被覆蓋的示範單邊帳目 */
+        if (!this.state.migratedV762 && Array.isArray(this.state.transactions)) {
+          const brokenRx = /刷卡消費約?新臺幣|^\d{4}\/\d{1,2}\/\d{1,2}$|^名稱\s*[:：]/;
+          this.state.transactions = this.state.transactions.filter(tx => {
+            if (!tx || !brokenRx.test(String(tx.merchant || ''))) return true;
+            if (tx.id === 'tx_demo_1') {
+              tx.merchant = '台新 Pay 消費';
+              tx.rawMerchant = '單邊授權通知（待補特店）';
+              tx.needsMerchant = true;
+              tx.mergeStatus = '已去重入帳';
+              return true;
+            }
+            return false;
+          });
+          this.state.version = '7.6.2';
+          this.state.migratedV762 = true;
+          this.save();
         }
 
         /* 確保欄位絕對清空，不殘留任何預設測試文字 */
@@ -3145,12 +3587,19 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
         const idx = this.state.transactions.findIndex(t => t.id === txId);
         if (idx === -1) return;
         const removed = this.state.transactions.splice(idx, 1)[0];
+        if (removed.fpKey && Array.isArray(this.state.processedFingerprints)) {
+          this.state.processedFingerprints = this.state.processedFingerprints.filter(k => k !== removed.fpKey);
+        }
         this.lastDeletedBackup = { item: removed, index: idx };
         this.save();
         this.renderAll();
         this.showToast('已刪除「' + removed.merchant + '」', () => {
           if (this.lastDeletedBackup) {
-            this.state.transactions.splice(this.lastDeletedBackup.index, 0, this.lastDeletedBackup.item);
+            const restored = this.lastDeletedBackup.item;
+            this.state.transactions.splice(this.lastDeletedBackup.index, 0, restored);
+            if (restored.fpKey && Array.isArray(this.state.processedFingerprints) && !this.state.processedFingerprints.includes(restored.fpKey)) {
+              this.state.processedFingerprints.push(restored.fpKey);
+            }
             this.lastDeletedBackup = null;
             this.save();
             this.renderAll();
@@ -3181,6 +3630,22 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
                     <div style="display:flex;gap:9px;flex-wrap:wrap">
                       <button type="button" class="btn-dark num" onclick="KinkichiUI.mergePendingIntoLedger('${item.id}', '${matchTx.id}')">
                         併入該筆（補齊店名）
+                      </button>
+                      <button type="button" class="btn-outline" onclick="KinkichiUI.skipPending('${item.id}')">
+                        略過此筆
+                      </button>
+                    </div>
+                  ` : (!item.amount || Number(item.amount) <= 0) ? `
+                    <div style="font-size:12.5px;color:var(--gold-accent);margin-bottom:9px" class="num">
+                      ${this.escapeHtml(item.hint)}
+                    </div>
+                    <div style="display:flex;gap:8px;margin-bottom:10px">
+                      <input type="number" id="pendingAmt_${item.id}" class="field-input num" inputmode="numeric" placeholder="輸入金額 NT$" style="flex:1;padding:8px 10px;font-size:13.5px" />
+                      <input type="text" id="pendingMerch_${item.id}" class="field-input" placeholder="店名（選填）" style="flex:1.1;padding:8px 10px;font-size:13.5px" />
+                    </div>
+                    <div style="display:flex;gap:9px;flex-wrap:wrap">
+                      <button type="button" class="btn-dark" onclick="KinkichiUI.confirmNoAmountPending('${item.id}')">
+                        補齊入帳
                       </button>
                       <button type="button" class="btn-outline" onclick="KinkichiUI.skipPending('${item.id}')">
                         略過此筆
@@ -3267,6 +3732,59 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
         } else {
           this.showToast('已入帳 NT$ ' + p.amount.toLocaleString());
         }
+      },
+
+      confirmNoAmountPending(pendingId) {
+        const pIdx = this.state.pending.findIndex(p => p.id === pendingId);
+        if (pIdx === -1) return;
+        const amtEl = document.getElementById('pendingAmt_' + pendingId);
+        const merchEl = document.getElementById('pendingMerch_' + pendingId);
+        const amt = amtEl ? parseInt(amtEl.value, 10) : 0;
+        if (!amt || amt <= 0) {
+          this.showToast('請先輸入實際消費金額');
+          if (amtEl) amtEl.focus();
+          return;
+        }
+        const p = this.state.pending.splice(pIdx, 1)[0];
+        const rawMerchInput = merchEl ? merchEl.value.trim() : '';
+        const tr = KinkichiEngine.translateMerchant(rawMerchInput);
+
+        const newTx = {
+          id: 'tx_' + Date.now(),
+          fpKey: p.fpKey || ('tx|' + (p.dateStr || '') + '|' + amt),
+          dateStr: p.dateStr || '12/28 08:00',
+          merchant: tr ? tr.displayName : (rawMerchInput || '一般刷卡消費'),
+          rawMerchant: tr ? tr.rawMerchant : (rawMerchInput || '無金額刷卡通知手動補齊'),
+          needsMerchant: !tr && !rawMerchInput,
+          category: tr ? tr.category : '日常一般',
+          lifeType: tr ? tr.lifeType : 'daily',
+          amount: amt,
+          netAmount: amt,
+          cardLabel: p.cardLabel || 'Richart 卡 8400',
+          payChannel: p.payChannel || '',
+          mergeStatus: '已核對入帳'
+        };
+
+        this.state.transactions.unshift(newTx);
+        this.sortTransactionsByDate();
+        this.expandedTxId = newTx.id;
+        this.save();
+        this.renderAll();
+        this.openPendingDrawer();
+        if (this.state.pending.length <= 2 && !(this.state.unlocked || []).includes('jade_omamori')) {
+          this.unlockArtifact('charm', 'jade_omamori', '收件匣降至 2 筆以下 · 微卷軸已收起並典藏「翡翠御守」');
+        } else {
+          this.showToast('已補齊入帳 NT$ ' + amt.toLocaleString());
+        }
+      },
+
+      sortTransactionsByDate() {
+        if (!Array.isArray(this.state.transactions)) return;
+        this.state.transactions.sort((a, b) => {
+          const ma = KinkichiEngine.dateStrToMinutes(a.dateStr) || 0;
+          const mb = KinkichiEngine.dateStrToMinutes(b.dateStr) || 0;
+          return mb - ma;
+        });
       },
 
       skipPending(pendingId) {
@@ -3425,23 +3943,48 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
           return;
         }
 
-        const { items, droppedNoise } = KinkichiEngine.parseRawBlocks(raw);
+        if (!Array.isArray(this.state.processedFingerprints)) {
+          this.state.processedFingerprints = [];
+        }
+
+        const { items, noAmountPending, droppedNoise } = KinkichiEngine.parseRawBlocks(raw, this.state);
         let entered = 0;
         let autoMerged = 0;
         let queued = 0;
+        let skippedDup = 0;
 
         for (const item of items) {
-          const existingMatch = KinkichiEngine.findMatchingLedgerTx(item, this.state.transactions);
-          if (existingMatch && !item.needsMerchant) {
-            existingMatch.merchant = item.merchant;
-            existingMatch.rawMerchant = item.rawMerchant;
-            existingMatch.category = item.category;
-            existingMatch.needsMerchant = false;
-            existingMatch.mergeStatus = '雙通知已合併';
-            autoMerged++;
-          } else if (item.isPointOnlyCandidate) {
+          const dupCheck = KinkichiEngine.findExistingDuplicateOrUpgrade(item, this.state.transactions);
+          if (dupCheck) {
+            if (dupCheck.type === 'upgrade' || dupCheck.type === 'upgrade_time') {
+              dupCheck.tx.merchant = item.merchant;
+              dupCheck.tx.rawMerchant = item.rawMerchant;
+              dupCheck.tx.category = item.category;
+              dupCheck.tx.lifeType = item.lifeType;
+              dupCheck.tx.dateStr = item.dateStr;
+              dupCheck.tx.payChannel = dupCheck.tx.payChannel || item.payChannel;
+              dupCheck.tx.needsMerchant = false;
+              dupCheck.tx.mergeStatus = '雙通知已合併';
+              dupCheck.tx.fpKey = item.fpKey;
+              autoMerged++;
+            } else {
+              skippedDup++;
+            }
+            if (item.fpKey && !this.state.processedFingerprints.includes(item.fpKey)) {
+              this.state.processedFingerprints.push(item.fpKey);
+            }
+            continue;
+          }
+
+          if (item.fpKey && this.state.processedFingerprints.includes(item.fpKey)) {
+            skippedDup++;
+            continue;
+          }
+
+          if (item.isPointOnlyCandidate) {
             this.state.pending.unshift({
               id: 'p_' + Date.now() + '_' + queued,
+              fpKey: item.fpKey,
               title: '集點／單邊條碼通知 · ' + item.merchant,
               subtitle: '偵測為純集點或單邊通知，請確認是否實際扣款',
               hint: '確認入帳 NT$ ' + item.amount.toLocaleString() + ' 或略過純集點通知',
@@ -3460,7 +4003,41 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
             this.expandedTxId = item.id;
             entered++;
           }
+
+          if (item.fpKey && !this.state.processedFingerprints.includes(item.fpKey)) {
+            this.state.processedFingerprints.push(item.fpKey);
+          }
         }
+
+        /* 處理獨立未配對之無金額銀行刷卡通知（如 12/28 07:59 台新 LINE 通知） */
+        for (const na of (noAmountPending || [])) {
+          const alreadyPending = this.state.pending.some(p => p.fpKey === na.fpKey || (p.dateStr === (na.ts && na.ts.dateStr) && !p.amount));
+          const alreadySeen = na.fpKey && this.state.processedFingerprints.includes(na.fpKey);
+          if (alreadyPending || alreadySeen) {
+            skippedDup++;
+            continue;
+          }
+          const dStr = na.ts ? na.ts.dateStr : '待核對時間';
+          this.state.pending.unshift({
+            id: 'p_noamt_' + Date.now() + '_' + queued,
+            fpKey: na.fpKey,
+            title: na.title,
+            subtitle: dStr + ' · 前後 8 分鐘內未偵測到同銀行有金額推播',
+            hint: '若為實體刷卡可於下方補填金額入帳，或直接略過',
+            merchant: '一般刷卡消費',
+            rawMerchant: na.title,
+            category: '日常一般',
+            lifeType: 'daily',
+            amount: 0,
+            cardLabel: na.cardLabel || 'Richart 卡 8400',
+            payChannel: '',
+            dateStr: dStr
+          });
+          if (na.fpKey) this.state.processedFingerprints.push(na.fpKey);
+          queued++;
+        }
+
+        this.sortTransactionsByDate();
 
         /* 解析完成後自動清空輸入框，保持宣紙留白 */
         box.value = '';
@@ -3470,11 +4047,16 @@ Copyright (c) 2026 金吉 KINKICHI. All Rights Reserved.
         const fb = document.getElementById('ingestFeedback');
         fb.style.display = 'block';
         if (entered === 0 && autoMerged === 0 && queued === 0) {
-          fb.innerHTML = `已自動攔截 ${droppedNoise} 則聊天／行銷廣告雜訊，未偵測到有效刷卡金額。`;
+          if (skippedDup > 0) {
+            fb.innerHTML = `帳本已是最新狀態：已自動略過 <strong>${skippedDup}</strong> 筆既有重複帳目，並靜默攔截 <strong>${droppedNoise}</strong> 則聊天／行銷雜訊。`;
+          } else {
+            fb.innerHTML = `已靜默攔截 <strong>${droppedNoise}</strong> 則聊天／行銷與系統公告雜訊，未偵測到新刷卡紀錄。`;
+          }
         } else {
-          fb.innerHTML = `入帳完成：新增 <strong>${entered}</strong> 筆對帳單、自動縫合補齊 <strong>${autoMerged}</strong> 筆店名、移入待確認 <strong>${queued}</strong> 筆（已靜默過濾 ${droppedNoise} 則雜訊）。`;
+          const dupNote = skippedDup > 0 ? `、略過重複 ${skippedDup} 筆` : '';
+          fb.innerHTML = `入帳完成：新增 <strong>${entered}</strong> 筆對帳單、縫合更新 <strong>${autoMerged}</strong> 筆店名、移入待確認 <strong>${queued}</strong> 筆（已靜默攔截 ${droppedNoise} 則雜訊${dupNote}）。`;
         }
-        this.showToast('已完成解析並清空輸入框');
+        this.showToast('已完成解析並更新帳本');
       },
 
       openShortcutGuide() {
